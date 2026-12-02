@@ -1549,10 +1549,19 @@ function showAdh(r){
   // celles que le commercial tape le plus, et celles qui alimentent APICIL.
   ["addn","cddn","aeff","asig","kddn0","kddn1","kddn2","kddn3"]
     .forEach(id=>{try{masqueDate(document.getElementById(id));}catch(e){}});
-  // Date d'effet en rouge et gras pour qu'elle ne passe pas inaperçue
+  // Date d'effet : en rouge et gras tant qu'elle n'est pas une vraie date à partir de demain ; une date
+  // valide (demain ou plus tard) repasse en couleur normale (Fabrice, 02/12/2026 : « une fois complétée,
+  // si la date est le lendemain alors tu ne la mets plus en rouge »). Rien n'est bloqué.
   const effEl=document.getElementById("aeff");
-  effEl.style.color="#c62828"; effEl.style.fontWeight="800"; effEl.style.borderColor="#c62828";
-  const effLbl=effEl.previousElementSibling; if(effLbl)effLbl.style.color="#c62828";
+  const effLbl=effEl.previousElementSibling;
+  const effPeint=()=>{
+    const iso=isoDate(effEl.value), d=new Date(); d.setDate(d.getDate()+1);
+    const dem=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    const ko=!iso||iso<dem;
+    effEl.style.color=ko?"#c62828":""; effEl.style.fontWeight=ko?"800":""; effEl.style.borderColor=ko?"#c62828":"";
+    if(effLbl)effLbl.style.color=ko?"#c62828":"";
+  };
+  effEl.addEventListener("input",effPeint); effEl.addEventListener("blur",effPeint); effPeint();
   if(reg==="TNS"||reg==="TNSRL")document.getElementById("asit").value="activité indépendante";
   // Saisie IBAN/BIC : format automatique (groupes de 4, majuscules)
   const ibEl=document.getElementById("aiban");

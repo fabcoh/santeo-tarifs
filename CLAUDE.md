@@ -667,6 +667,9 @@ Reliée au CRM WhatsApp développé par « Manus » (serveur `https://whatsappcr
   TALIS, LPS), qui portent la liste `offre` (« CAPI FINANCE SANTEO » par défaut / « 1 MOIS OFFERT ») ; cochée → `offre` = « 1 MOIS
   OFFERT » (`fillAdh`). Non cochée par défaut. Mutuelle Verte et Révoluo n'ont pas cette case dans leur bulletin : pas d'option.
   Test : scratchpad `w/t_mois.js`.
+- **Date d'effet de l'adhésion (`aeff`) en rouge seulement si elle ne va pas** (Fabrice, 02/12/2026, relayé par Comparateur Santeo : « une fois
+  complétée, si la date est le lendemain alors tu ne la mets plus en rouge ») : rouge et gras tant que la date est vide, impossible ou avant
+  demain ; une vraie date à partir de demain repasse en couleur normale (`effPeint`, à la saisie). Jamais de blocage.
 - **Titre de la fenêtre d'adhésion** (01/10/2026) : « Adhésion — gamme formule · xx,xx €/mois » (`#adhtit`), le tarif
   retenu pour vérifier ; il suit le recalcul « Souscripteur non assuré » de Révoluo.
   **Code postal d'une fiche du CRM** (Fabrice, 21/10/2026 : fiche de Saint-Maur arrivée sans code postal, le champ gardait celui du
