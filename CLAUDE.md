@@ -186,6 +186,19 @@ Reliée au CRM WhatsApp développé par « Manus » (serveur `https://whatsappcr
   valeurs des widgets retirées, `NeedAppearances`. CAP NR : `OPTION CHOISIE LISTE` = « OPTION CHOISIE », `FULLNAME1` / `nbre assure` /
   `NB_ASSURES` vides ; TALIS : `FULLNAME1` / `NB_ASSURES` vides, case `TALIS +` décochée (cochée par défaut). Champs inchangés. Les autres
   valeurs fantômes de widgets (année 2020, etc.) restent dans Cap Évolution / TNS / LPS : sans effet sur nos adhésions, qui les remplissent.
+- **ORIAS de l'agent qui envoie le devis** (Fabrice, 04/12/2026, relayé par le pilote : « chaque orias doit contenir l'orias de l'agent
+  qui envoi les devis ») : `AGENTS` dans la page — COHEN Fabrice 07001983, VIALLET Caroline 07022664, Antony 22002195, Sandra 19004290
+  (noms de famille d'Antony et Sandra non donnés). Liste « Conseiller (ORIAS du bulletin) » (`#aagent`) dans la fenêtre d'adhésion, par
+  défaut l'expéditeur des mails retenu (`santeo_exp`), sinon Fabrice ; `oriasAgent()` = « NOM Prénom - n° » dans le champ `orias` des 5
+  bulletins Avenir (CAP NR : ses deux champs), de la Mutuelle Verte et de Révoluo. La valeur par défaut des PDF reste « COHEN Fabrice ».
+  Le comparateur vert fait de même de son côté. Test : scratchpad `w/t_orias.js`.
+- **LPS Hospi, documents d'Avenir (04/12/2026, bureau `fichiers/lps-hospi-2026/`)** : plaquette + IPID 2026 identiques octet pour octet à
+  `lps_hospi_2026.pdf` (inchangé), garanties inchangées. Le bulletin d'Avenir (65 p.) portait l'assistance **2024** et le règlement R **2023** :
+  `bulletin_lps_2026.pdf` (65 p., 101 champs) = nos pages 1-6 + plaquette + descriptif + exemples + assistance 2026 + statuts AG 2026 +
+  **règlement « garanties non responsables » 2026-2027** (LPS n'est pas responsable). `docs/lps_exemples_2026.pdf` (1 p.).
+- **Documents communs Avenir en fichiers séparés** (demande du comparateur vert pour ses mails, 04/12/2026) : `avenir_assistance_2026.pdf`
+  (notice d'assistance au 01/01/2026, toutes gammes), `avenir_reglement_2026.pdf` (R, Cap Évolution salariés), `avenir_reglement_nr_2026.pdf`
+  (NR : CAP NR, TALIS, LPS), `avenir_notice_tns_2026.pdf` (Cap Évolution TNS) — les mêmes textes que dans les bulletins.
 - `adhesion.pdf.pdf` : dépôt par erreur, à supprimer.
 - **Avenir Mutuelle, mise à jour du 28/09/2026** (dépôt de Fabrice sur la page de dépôt) : Cap Évolution, Cap Évolution
   TNS, CAP NR, TALIS — tableau de garantie, IPID, notice et bulletin. **Aucune garantie ne change** : les pages de

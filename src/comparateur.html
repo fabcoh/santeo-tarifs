@@ -1534,6 +1534,8 @@ function showAdh(r){
     ?'<div style="display:flex;align-items:flex-end"><label for="amois" style="display:flex;gap:8px;align-items:center;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--ground);cursor:pointer;font-size:13px;font-weight:700;width:100%;box-sizing:border-box;min-height:34px"><input type="checkbox" id="amois" style="width:18px;height:18px;margin:0;flex:none"> 1 mois offert</label></div>'
     :"")+
   F1("asig","Date de signature","",fmtD(new Date()))+
+  // Agent qui envoie le devis (Fabrice, 04/12/2026 : « chaque orias doit contenir l'orias de l'agent qui envoi les devis »).
+  '<div><label style="font-size:10px;text-transform:uppercase;color:var(--muted)">Conseiller (ORIAS du bulletin)</label><select id="aagent" style="width:100%;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--ground);color:var(--ink)">'+AGENTS.map(a=>'<option value="'+a[0]+'"'+(a[0]===agentParDefaut()?" selected":"")+'>'+a[1]+' \u2014 '+a[2]+'</option>').join("")+'</select></div>'+
   '<div><label style="font-size:10px;text-transform:uppercase;color:var(--muted)">Ancienne mutuelle (niveau)</label><select id="aanc" style="width:100%;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--ground);color:var(--ink)"><option>OPTIONS</option><option>je n\u2019avais pas de mutuelle</option><option>hospitaliation seulement</option><option>100%</option><option>125% - 130%</option><option>150% - 160%</option><option>200% - 250%</option><option>300% - 400%</option><option>plus de 400%</option><option>ancienne mutuelle obligatoire</option></select></div>'+
   '<div><label style="font-size:10px;text-transform:uppercase;color:var(--muted)">Motif de d\u00e9part</label><select id="amot" style="width:100%;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--ground);color:var(--ink)"><option>MOTIFS DE DEPART</option><option>Mauvaise gestion</option><option>Probl\u00e8mes de remboursements</option><option>Augmentations des cotisations</option><option>Peu rembours\u00e9 </option><option>Plus adapt\u00e9 \u00e0 mes besoins</option><option>Motifs personnels</option><option>Cotisation trop \u00e9lev\u00e9e</option><option>Autres</option></select></div>'+
   (HOSTED?docDropHTML():"")+
@@ -1633,6 +1635,16 @@ async function loadMVBytes(){
   }
   throw new Error("bulletin Mutuelle Verte introuvable ("+last+")");
 }
+// ORIAS de l'agent qui envoie le devis, écrit dans le champ « orias » de chaque bulletin (Avenir, Mutuelle Verte, Révoluo).
+// Numéros donnés par Fabrice le 04/12/2026. Agent par défaut : l'expéditeur des mails retenu sur l'appareil, sinon Fabrice.
+const AGENTS=[["fcohen@santeo.net","COHEN Fabrice","07001983"],["caroline@santeo.net","VIALLET Caroline","07022664"],
+              ["antony@santeo.net","Antony","22002195"],["sandra@santeo.net","Sandra","19004290"]];
+function agentParDefaut(){ try{const m=localStorage.getItem("santeo_exp"); if(m&&AGENTS.some(a=>a[0]===m))return m;}catch(e){} return AGENTS[0][0]; }
+function oriasAgent(){
+  const el=document.getElementById("aagent"), m=(el&&el.value)||agentParDefaut();
+  const a=AGENTS.find(x=>x[0]===m)||AGENTS[0];
+  return a[1]+" - "+a[2];
+}
 async function fillAdhMV(r,st,g){
   const bytes=await loadMVBytes();
   const pdf=await PDFLib.PDFDocument.load(bytes);
@@ -1706,7 +1718,7 @@ async function fillAdhMV(r,st,g){
   T("FULLNAME1",(g("anom")+" "+g("apre")).trim().toUpperCase());
   T("COTISATION MENS",EUR(r.total));
   T("compagnie souhaitée","MUTUELLE VERTE");
-  T("orias","COHEN Fabrice -  07001983");   // valeur alignée sur ce qui est déjà imprimé
+  T("orias",oriasAgent());   // ORIAS de l'agent qui envoie le devis
   if(eff){T("JOUR EFFET ADHESION",eff[0]);T("MOIS EFFET ADHESION",eff[1]);T("ANNEE EFFET ADHESION",eff[2]);}
   S("Liste déroulante2",g("asit"));
   if(g("aanc")&&g("aanc")!=="OPTIONS")S("Liste déroulante3",g("aanc"));
@@ -1861,7 +1873,7 @@ async function fillAdhREV(r,st,g){
   T("DDN1",g("addn"));
   T("ADRESSE",g("aadr"));T("CP",g("acp"));T("VILLE",g("avil"));
   T("TELMOB",g("atel"));T("EMAIL",g("amail"));
-  T("orias","COHEN Fabrice - 07001983");
+  T("orias",oriasAgent());
   // ---- Garanties : Rev 1..8 + renfort ----
   const lvl=parseInt(String(r.formule).replace(/\D/g,""),10);
   ["REV1","REV2","REV3","REV4","REV5","REV6","REV7","REV8","RENF25","RENF50","RENF100"].forEach(U);
@@ -2004,6 +2016,8 @@ async function fillAdh(r,ov){
     if(eff.length===3){T("JOUR EFFET ADHESION",eff[0]);T("MOIS EFFET ADHESION",eff[1]);T("ANNEE EFFET ADHESION",eff[2]);}
     // « 1 mois offert » coché dans le formulaire → liste « offre » du bulletin, en haut près de la date d'effet.
     {const m=document.getElementById("amois"); if(m&&m.checked)S("offre","1 MOIS OFFERT");}
+    // ORIAS de l'agent qui envoie le devis (04/12/2026) ; CAP NR porte deux champs « orias » : tous remplis.
+    {const v=oriasAgent(); for(const f of form.getFields()){ if(f.getName()==="orias"){try{f.setText(v);}catch(e){}} }}
     const iban=g("aiban").replace(/\s+/g,"").toUpperCase();
     for(let i=0;i<7;i++){
       const part=iban.slice(i*4,i*4+4);
