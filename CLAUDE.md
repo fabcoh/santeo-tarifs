@@ -169,6 +169,12 @@ Reliée au CRM WhatsApp développé par « Manus » (serveur `https://whatsappcr
   (75 p.) et `bulletin_avenir_tns_2026.pdf` (87 p., 123 champs = ceux de l'ancien `adhesion.fdf.pdf` TNS du zip de Fabrice) portent déjà
   le règlement / la notice TNS du 02/04 et 18/09/2026 ; retirés de `BULLETINS_2027` (restent CAP NR et TALIS). Le zip TNS contenait aussi
   le règlement « garanties responsables » : non ajouté au bulletin TNS, qui a sa propre notice TNS (comme l'ancien). Page de dépôt v20.
+  **CAP NR (zip « 2026. IPID Cap Liberté », même jour)** : brochure Cap' Liberté Santé 2026 (15 p., tableau p. 3-4, deux IPID, exemples) ;
+  **garanties inchangées** (relu ligne à ligne ; psychologue → « Mon soutien psy 100 % BR »). `capnr_tg_2026.pdf` = brochure + assistance
+  2026 (29 p.) ; **deux IPID 2026** : `capnr_ipid_essentiel_2026.pdf` (Cap Essentiel, fi 0) et `capnr_ipid_2026.pdf` (Cap 100–400 NR) —
+  `DOCS.CAPNR.IPID` indexé sur la formule ; `bulletin_capnr_2026.pdf` (76 p., 130 champs) = p. 1-6 + brochure + ancien descriptif + IPID +
+  exemples + assistance 2026 + statuts + règlement NR 2026-2027. Couverture réduite (CMJN). `TAMPONS` CAP NR en page 3 (index 2), y 735,6
+  (vérifié à l'image). Retiré de `BULLETINS_2027` (reste TALIS). Le zip portait aussi la notice TNS : sans objet pour CAP NR. Page de dépôt v21.
 - `adhesion.pdf.pdf` : dépôt par erreur, à supprimer.
 - **Avenir Mutuelle, mise à jour du 28/09/2026** (dépôt de Fabrice sur la page de dépôt) : Cap Évolution, Cap Évolution
   TNS, CAP NR, TALIS — tableau de garantie, IPID, notice et bulletin. **Aucune garantie ne change** : les pages de
