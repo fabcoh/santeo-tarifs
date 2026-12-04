@@ -198,7 +198,7 @@ Reliée au CRM WhatsApp développé par « Manus » (serveur `https://whatsappcr
   **règlement « garanties non responsables » 2026-2027** (LPS n'est pas responsable). `docs/lps_exemples_2026.pdf` (1 p.).
 - **Documents communs Avenir en fichiers séparés** (demande du comparateur vert pour ses mails, 04/12/2026) : `avenir_assistance_2026.pdf`
   (notice d'assistance au 01/01/2026, toutes gammes), `avenir_reglement_2026.pdf` (R, Cap Évolution salariés), `avenir_reglement_nr_2026.pdf`
-  (NR : CAP NR, TALIS, LPS), `avenir_notice_tns_2026.pdf` (Cap Évolution TNS) — les mêmes textes que dans les bulletins.
+  (NR : CAP NR, TALIS, LPS ; même fichier aussi sous `avenir_reglement_non_responsable_2026.pdf`, nom demandé par le vert), `avenir_statuts_2026.pdf` (AG 24/06/2026, 15 p.), `avenir_notice_tns_2026.pdf` (Cap Évolution TNS) — les mêmes textes que dans les bulletins.
 - `adhesion.pdf.pdf` : dépôt par erreur, à supprimer.
 - **Avenir Mutuelle, mise à jour du 28/09/2026** (dépôt de Fabrice sur la page de dépôt) : Cap Évolution, Cap Évolution
   TNS, CAP NR, TALIS — tableau de garantie, IPID, notice et bulletin. **Aucune garantie ne change** : les pages de
