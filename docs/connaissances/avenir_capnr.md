@@ -8,6 +8,15 @@ Sources :
 
 Lu le 03/10/2026. Les numéros de page sont ceux du PDF. Une information absente de ces documents est notée « Non précisé dans les documents ».
 
+
+> **Mise à jour du 04/12/2026** (zip de Fabrice « 2026. IPID Cap Liberté ») : tableau de garantie = nouvelle brochure « Cap' Liberté Santé »
+> (15 p. : présentation, tableau p. 3-4, IPID, exemples de remboursement) + notice d'assistance au 01/01/2026. **Aucune garantie ne change**
+> (relu ligne à ligne) ; « Séances chez le psychologue (MonPsy) : frais réels » devient « Dispositif Mon soutien psy : 100 % BR, prise en charge
+> intégrale dans la limite des séances remboursées par la Sécurité sociale ». **Deux IPID 2026** : `IPID_CAP_LIBERTE_ESSENTIEL_2026` (Cap
+> Essentiel, `capnr_ipid_essentiel_2026.pdf`) et `IPID_CAP_LIBERTE_2026` (Cap 100 à 400 NR, six niveaux, `capnr_ipid_2026.pdf`) ; lit
+> d'accompagnant : enfant de moins de 16 ans (l'IPID 2024 disait 12 ans). Bulletin : règlement mutualiste « garanties non responsables » du
+> 02/04 et 18/09/2026. Le détail ci-dessous vient des documents précédents.
+
 ## Identité
 
 - Noms : « CAP' LIBERTÉ SANTÉ » (TG p.1 ; BA p.7), produit « CAP LIBERTE » (IPID p.1), case « Cap Liberté NR » du bulletin (BA p.2), gamme « CAP NON RESPONSABLE » (RM p.3). Le comparateur l'appelle CAP NR.
