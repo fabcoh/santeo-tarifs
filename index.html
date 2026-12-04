@@ -686,7 +686,7 @@ body:has(#cubox) #sendbar{display:none!important}
     <div><b>*</b> Âge atteint dans l’année (année en cours − année de naissance).</div>
     <div><b>**</b> Les enfants peuvent rester bénéficiaires jusqu’à 28 ans, sous conditions : étudiants, apprentis, ou revenus inférieurs ou égaux au SMIC.</div>
   </div>
-  <div id="buildstamp" data-build="2026-12-02T10:25:55Z" style="text-align:right;font-size:10px;color:var(--muted);margin-top:14px">version 2026-12-02T10:25:55Z</div>
+  <div id="buildstamp" data-build="2026-12-04T11:10:55Z" style="text-align:right;font-size:10px;color:var(--muted);margin-top:14px">version 2026-12-04T11:10:55Z</div>
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -1032,7 +1032,7 @@ function calculerUn(e){
     apr.produits.forEach(p=>(p.niveaux||[]).forEach(x=>{
       const fi=p.idx*100+x.niv;
       const connu=["hospO","hospN","honoO","honoN","dent","opt","ch","md"].some(c=>g(c,fi)!==NC);
-      const chips=[p.resp===true?["resp","Responsable"]:["nr","Non responsable"]].concat(connu?[]:[["info","Garanties non vérifiées"]])
+      const chips=(p.alerte?[["alerte",p.alerte]]:[]).concat([p.resp===true?["resp","Responsable"]:["nr","Non responsable"]]).concat(connu?[]:[["info","Garanties non vérifiées"]])
         .concat(apr.famille?[["info","Tarif famille à confirmer"]]:[]);
       rows.push({key:"APRIL",fi:fi,ins:"april",resp:p.resp===true,gamme:"APRIL "+p.nom,formule:"Niv. "+x.niv,april:p.code,
         hospO:g("hospO",fi),hospN:g("hospN",fi),honoO:g("honoO",fi),honoN:g("honoN",fi),dent:g("dent",fi),opt:g("opt",fi),
@@ -4098,6 +4098,13 @@ const APRIL_A_BRANCHER={};
 // Fermés à CAPI FINANCE en préproduction (« Produit non disponible », 02/10/2026) ; Hospi + ne se vend qu'en complément.
 const APRIL_FERMES={SanteBrio:"non ouvert à notre compte",SantePrimo:"non ouvert à notre compte",SanteGlobale:"non ouvert à notre compte",
   SanteMoove:"non ouvert à notre compte",SanteGenerali:"plus commercialisé (APRIL, 05/10/2026)",SanteApril:"non ouvert à notre compte",SanteSolution:"non ouvert à notre compte",SantePremium:"non ouvert à notre compte",HospiPlus:"vendu seulement en complément d'un autre produit"};
+// Fins de commercialisation annoncées par APRIL : pastille rouge sur chaque ligne jusqu'à la veille, puis produit fermé (barré,
+// jamais envoyé au relais). APRIL Santé Sérénité = notre « Cap Sérénité » (code SanteCapSerenite), fermé le 30/12/2026 (mail
+// APRIL aux partenaires, transmis par Fabrice le 04/12/2026 : adhésions à finaliser avant cette date, puis plus de reprise de projet).
+const APRIL_FIN={SanteCapSerenite:{date:"2026-12-30",lib:"30/12/2026"}};
+function aprilAujourdhui(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+for(const [c,f] of Object.entries(APRIL_FIN)) if(aprilAujourdhui()>=f.date) APRIL_FERMES[c]="plus commercialisé depuis le "+f.lib+" (APRIL)";
+function aprilFinAlerte(c){ const f=APRIL_FIN[c]; return f&&aprilAujourdhui()<f.date?"⚠ Fermé le "+f.lib+" : adhésion à finaliser avant":""; }
 // Produits TNS (Santé Pro, Pro Start, Pro Privilège…) : jamais tarifés ni proposés à un salarié (Fabrice, 20/10/2026 : « fait
 // attention aux régimes sal ou tns » — le cumul avait retenu Santé Pro Niv. 3 pour un salarié, APRIL le tarifant sans rien dire).
 const APRIL_TNS=new Set(APRIL_PRODUITS.find(g=>g[0]==="TNS")[1].map(x=>x[0]));
@@ -4376,7 +4383,7 @@ function aprilPourMoteur(st){
   st=st||APRIL_ST;
   if(st.etat!=="ok"||!st.res) return {etat:st.etat};
   return {etat:"ok",famille:!!st.famille,produits:st.res.filter(p=>p.etat==="ok").map(p=>({code:p.produit,idx:APRIL_RANG[p.produit],
-    nom:APRIL_NOM[p.produit]||p.produit,resp:!!(APRIL_GAR[p.produit]&&APRIL_GAR[p.produit].resp===true),niveaux:aprilNiveaux(p.niveaux)}))};
+    nom:APRIL_NOM[p.produit]||p.produit,resp:!!(APRIL_GAR[p.produit]&&APRIL_GAR[p.produit].resp===true),alerte:aprilFinAlerte(p.produit),niveaux:aprilNiveaux(p.niveaux)}))};
 }
 function aprilRendu(){
   const box=document.getElementById("aprilbox"); if(!box) return;
