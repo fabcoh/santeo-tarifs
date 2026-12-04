@@ -159,6 +159,12 @@ Reliée au CRM WhatsApp développé par « Manus » (serveur `https://whatsappcr
   `bulletin_talis_2027.pdf` (49 p.), pages 1-6 et champs identiques, règlement / notice remplacés en fin de fichier. `BULLETINS_2027` les
   prend pour une ligne 2027 **ou une date d'effet à partir du 01/01/2027** (`ADH_AN`). LPS (6 p.) sans règlement : inchangé. Les bulletins
   2026 restent pour les effets 2026. Fiches Avenir annotées. Test : scratchpad `w/t_adh27.js`.
+  **Cap Évolution salariés bouclé le 04/12/2026** (Fabrice : « on modifie tout ici et ensuite on met à jour les autres sites », zip
+  CAP_EVO_SAL) : brochure, IPID 2026, assistance 2026 et règlement 2027 du zip retrouvés page à page dans nos PDF ; l'`adhesion.fdf.pdf`
+  du zip = notre bulletin du 22/10 (ancien site `www.santeo.net/files/AVENIR-MUTUELLE-CAP-EVOLUTION/`). Page de dépôt : aperçus et
+  ligne CAPEVO à jour (version 19). Comparateur vert : prié de remplacer `adhesion.fdf.pdf` et `IPID.pdf` de l'ancien site. CRM WhatsApp :
+  aucun code ne remplit le bulletin (lien `bulletins_offre`), rien à changer. CRM Santéo : question posée (copies locales ?). **Au
+  01/01/2027 : recopier les 4 bulletins `_2027` sous les noms `_2026`** (rappel programmé à 8 h) — tous les outils suivent alors seuls.
 - `adhesion.pdf.pdf` : dépôt par erreur, à supprimer.
 - **Avenir Mutuelle, mise à jour du 28/09/2026** (dépôt de Fabrice sur la page de dépôt) : Cap Évolution, Cap Évolution
   TNS, CAP NR, TALIS — tableau de garantie, IPID, notice et bulletin. **Aucune garantie ne change** : les pages de
