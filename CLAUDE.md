@@ -180,6 +180,12 @@ Reliée au CRM WhatsApp développé par « Manus » (serveur `https://whatsappcr
   ancien descriptif + IPID 2026 (5 p., `TAMPONS` inchangés, mêmes positions) ; `bulletin_talis_2026.pdf` (49 p., 109 champs) = p. 1-6 +
   ce tableau + statuts + règlement NR 2026-2027. **`BULLETINS_2027` est vide** et le rappel du 01/01/2027 supprimé : les 4 bulletins Avenir
   portent déjà les nouveaux textes ; les fichiers `_2027` restent dans `docs/` sans usage. Page de dépôt v22. Reste LPS Hospi.
+  **ORIAS d'un autre courtier dans les bulletins Avenir (trouvé le 04/12/2026 sur signalement du comparateur vert)** : le widget du champ
+  `orias` portait une valeur cachée « Y. Kojchen - Orias 07022553 », affichée en page 5 partout où le champ n'était pas rempli (CAP NR,
+  TALIS, TNS ; CAP NR avait en plus un 2ᵉ champ « orias » à « n° »). Corrigé dans les 5 bulletins : `orias` = « COHEN Fabrice -  07001983 »,
+  valeurs des widgets retirées, `NeedAppearances`. CAP NR : `OPTION CHOISIE LISTE` = « OPTION CHOISIE », `FULLNAME1` / `nbre assure` /
+  `NB_ASSURES` vides ; TALIS : `FULLNAME1` / `NB_ASSURES` vides, case `TALIS +` décochée (cochée par défaut). Champs inchangés. Les autres
+  valeurs fantômes de widgets (année 2020, etc.) restent dans Cap Évolution / TNS / LPS : sans effet sur nos adhésions, qui les remplissent.
 - `adhesion.pdf.pdf` : dépôt par erreur, à supprimer.
 - **Avenir Mutuelle, mise à jour du 28/09/2026** (dépôt de Fabrice sur la page de dépôt) : Cap Évolution, Cap Évolution
   TNS, CAP NR, TALIS — tableau de garantie, IPID, notice et bulletin. **Aucune garantie ne change** : les pages de
