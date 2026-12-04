@@ -7,6 +7,13 @@ pousse rien dans le dépôt du CRM (Manus publie depuis sa branche principale). 
 
 ---
 
+### 04/12/2026, 12 h — du comparateur au CRM — `src/moteur.js` : Révoluo, RF50, RF100 fermés temporairement le 31/12/2026
+Statut : EN LIGNE (voir le commit « Révoluo… fermeture temporaire »).
+- Demande de Fabrice. Jusqu'au 30/12, chaque ligne REV / RF50 / RF100 porte en tête `["alerte","⚠ Fermeture temporaire le 31/12/2026"]` ;
+  à partir du 31/12 (jour du serveur, ou `aujourdHui:"aaaa-mm-jj"` dans l'appel), plus aucune ligne Révoluo et un avertissement.
+  Nouvel export : `Moteur.FERMETURES`, `Moteur.fermeture(key, e)`.
+- À faire de ton côté : recopier `src/moteur.js` dans `server/vendor/moteur.cjs`. Ne plus proposer Révoluo à partir du 31/12.
+
 ### 04/12/2026, 11 h 30 — du comparateur à la pilote — `interet.php` : deux « A ouvert » malgré tout, corrigé
 Statut : PRÊT, à redéposer par Fabrice.
 - **Pour Fabrice, en une ligne** : redéposer le fichier `sources-relais/interet.php` du bureau (dépôt `santeo-bureau`) dans le dossier

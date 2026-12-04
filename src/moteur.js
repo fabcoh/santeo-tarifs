@@ -109,6 +109,16 @@ function zones(D){
   return z;
 }
 
+// Fermetures de commercialisation (Fabrice, 04/12/2026 : « fermeture temporaire de Révoluo et RF50 et RF100 au 31/12 », sans date
+// de réouverture). Jusqu'à la veille : pastille rouge « alerte » sur chaque ligne ; à partir de la date : aucune ligne, un avertissement.
+// Jour de référence = e.aujourdHui (« aaaa-mm-jj ») s'il est fourni, sinon la date du jour de la machine. Exporté : FERMETURES.
+const FERMETURES={REV:{date:"2026-12-31",lib:"31/12/2026",temp:true},RF50:{date:"2026-12-31",lib:"31/12/2026",temp:true},
+  RF100:{date:"2026-12-31",lib:"31/12/2026",temp:true}};
+function jourRef(e){ if(e&&/^\d{4}-\d{2}-\d{2}$/.test(e.aujourdHui||"")) return e.aujourdHui;
+  const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function fermeture(key,e){ const f=FERMETURES[key]; if(!f) return null; const j=jourRef(e);
+  return j>=f.date?{ferme:true,txt:(f.temp?"fermé temporairement à la souscription depuis le ":"plus commercialisé depuis le ")+f.lib}
+    :{ferme:false,chip:["alerte","⚠ "+(f.temp?"Fermeture temporaire":"Fermeture")+" le "+f.lib]}; }
 function calculerUn(e){
   const D=e.D, F=e.F, sel=e.sel||{}, api=e.apicil||{}, apr=e.april||{};
   const age=e.age, cnjAge=e.cnjAge, hasCnj=!!e.hasCnj, kids=+e.kids||0;
@@ -206,6 +216,8 @@ function calculerUn(e){
     else if(cnjHors("REVOLUO",18,80)) {}
     else for(const key of ["REV","RF50","RF100"]){
       if(!on(key)) continue;
+      const fz=fermeture(key,e);
+      if(fz&&fz.ferme){ if(key==="REV"||!on("REV")) warns.push("REVOLUO"+(key==="REV"?"":" "+key)+" : "+fz.txt+"."); continue; }
       const g0=D.RVL[key];
       const g={}; for(const a in g0) g[a]=g0[a].map(v=>v==null?v:Math.round(v*RVALIGN*100)/100);
       const L18=g["19"];                                 // la ligne « 19 » de la grille source est le tarif 18 ans
@@ -225,7 +237,7 @@ function calculerUn(e){
         rows.push({key,fi:f,ins:F[key].ins,resp:true,gamme:F[key].label,formule:F[key].names[f],
           hospO:F[key].hospO[f],hospN:F[key].hospN[f],honoO:F[key].honoO[f],honoN:F[key].honoN[f],
           dent:F[key].dent[f],opt:F[key].opt[f],ch:F[key].ch[f],md:F[key].md[f],
-          chips:[["resp","Responsable"]].concat(fam<1?[["info","Réduction famille −"+Math.round((1-fam)*100)+" %"]]:[]),
+          chips:(fz&&fz.chip?[fz.chip]:[]).concat([["resp","Responsable"]]).concat(fam<1?[["info","Réduction famille −"+Math.round((1-fam)*100)+" %"]]:[]),
           pA,pC:hasCnj?pC:null,pK,kidNote,total:tot,incomplete:false,
           // sans le souscripteur parmi les assurés (enfants ± conjoint seuls) : même règle famille, un adulte de moins
           noSubTotal:r2(((pC||0)+(pK||0))*(((nAd-1)===2||(nPers-1)>=3)?0.90:((nAd-1)===1&&kids===1)?0.95:1))});
@@ -352,6 +364,8 @@ exporter.parseAge=parseAge;
 exporter.departement=deptOf;
 exporter.zones=zones;
 exporter.calculer=calculer;
+exporter.FERMETURES=FERMETURES;
+exporter.fermeture=fermeture;
 exporter.CODES_APICIL=CODES_APICIL;
 exporter.eur=eur;
 

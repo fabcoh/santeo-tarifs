@@ -267,6 +267,12 @@ Reliée au CRM WhatsApp développé par « Manus » (serveur `https://whatsappcr
   (page et mail « Intérêt confirmé »). Aussi (Fabrice, « ok », 25/11/2026) : **PDF joint** (« (2027 : x €/m) » gris, plus petit, au-dessus du prix tamponné, `total27`),
   **calculette Cumul** et **comparatif** (`o.tarifs27`, `.cu-p27`, `CUMUL_T27`). **Résumés CRM** : `prix2027` prêt derrière
   `RESUMES_P27=true` depuis le 25/11/2026 (le CRM WhatsApp l’accepte ; affichage dans le résumé à venir chez lui). Tests : scratchpad `w/t_p27.js`, `w/t_cu27.js`.
+- **Révoluo, RF50, RF100 fermés temporairement le 31/12/2026** (Fabrice, 04/12/2026 : « fermeture temporaire de Révoluo et RF50 et RF100
+  au 31/12 », sans date de réouverture) : `FERMETURES` dans `src/moteur.js` (exporté avec `fermeture(key, e)`), jour de référence
+  `e.aujourdHui` (« aaaa-mm-jj ») sinon la date du jour. Jusqu'au 30/12 : pastille rouge « ⚠ Fermeture temporaire le 31/12/2026 » ;
+  dès le 31/12 : aucune ligne, avertissement « REVOLUO : fermé temporairement à la souscription depuis le 31/12/2026 ». Donc aussi le
+  CRM WhatsApp (après recopie du moteur), le comparateur vert, le site et le mail vitrine, qui lisent `moteur.js`. **Les 13 images
+  `docs/tg/` gardent Révoluo** (`src/selections.js`) : à retirer le 31/12 (rappel programmé). Réouverture : retirer les trois entrées.
 - **MCCINOVA** : mineurs au tarif 18 ans ; cadre « Conditions MCCINOVA » (âge atteint dans l'année, enfants
   jusqu'à 28 ans) affiché seulement si la gamme est dans le tableau.
 - **RÉVOLUO / RF50 / RF100** : grille × zone (75 = zone 1) × régime (TNS ×0,90 ; Alsace-Moselle ×0,65 sans zone),
