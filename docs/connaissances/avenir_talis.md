@@ -10,6 +10,13 @@ Lu le 03/10/2026. Les numéros de page sont ceux du PDF. Une information absente
 
 **Ce que les documents TALIS ne contiennent pas** : ni notice d'assistance RMA, ni exemples de remboursement (le tableau renvoie pourtant à des « exemples de remboursement (Cf. annexe) », TG p.2).
 
+
+> **Mise à jour du 04/12/2026** (zip de Fabrice « 2026. IPID Talis ») : nouvelle brochure TALIS (4 p. : présentation, tableau, IPID 2026) et
+> IPID `IPID_TALIS_2026`. **Aucune garantie ne change** (relu ligne à ligne) ; libellés précisés : parodontologie et endodontie non prises en
+> charge = forfait par acte limité à 2 actes par année civile ; verres corrigeant une vue basse (≥ +10,25 ou ≤ −10,25 dioptries) assimilés aux
+> verres progressifs ; limite de 90 jours par an de la chambre particulière en renvoi. Bulletin : règlement « garanties non responsables »
+> du 02/04 et 18/09/2026. Le détail ci-dessous vient des documents précédents.
+
 ## Identité
 
 - Nom : « SURCOMPLÉMENTAIRE TALIS », deux niveaux **TALIS** et **TALIS +** (TG p.2 ; IPID p.4). Gamme « TALIS » (RM p.3).
