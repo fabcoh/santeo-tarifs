@@ -2,6 +2,18 @@
 
 Sources (lues en entier le 03/10/2026, numéros de page du PDF) :
 
+> **Mise à jour du 04/12/2026** (documents 2026 d'Avenir transmis par Fabrice) : les tableaux salariés et TNS sont désormais une
+> brochure de 11 pages datée du 12/05/2026 (présentation p.1-2, tableau p.3-5, IPID 2026 p.6-7, exemples de remboursement p.8-11),
+> suivie dans `capevo_tg_2026.pdf` / `capevo_tns_tg_2026.pdf` de l'ancienne notice d'assistance RMA (gardée : elle n'est plus fournie).
+> **Aucune garantie ne change** (relecture ligne à ligne, salariés et TNS identiques chiffre pour chiffre). Ajouts réglementaires 100 % Santé :
+> **véhicules pour personnes en situation de handicap** (VPH, location courte durée 100 % Santé limitée à 6 mois consécutifs par année
+> glissante, achat neuf et location longue durée 100 % FR) et **prothèses capillaires** (classe II 100 % Santé ; classe I 100 % FR ;
+> classes III et IV 100 % BR ; forfait prothèses capillaires et mammaires inchangé : — / — / 300 € / 400 €). Nouvel IPID
+> « IPID_CAP_EVOLUTION_2026 » : mêmes exclusions et restrictions, plus VPH et prothèses capillaires ; la ligne listant assistance,
+> téléconsultation, réseau Kalixia, forfaits ALD et naissance, et les options (IJH, Perenity, Talis) n'y figure plus (place ?).
+> Les bulletins `bulletin_avenir_2026.pdf` (73 p.) et `bulletin_avenir_tns_2026.pdf` (86 p.) portent la nouvelle brochure à la place de
+> l'ancienne documentation (p.7-13 et p.17-20). **Les renvois de page ci-dessous suivent l'édition précédente** (contenu inchangé).
+
 - `capevo_tg_2026.pdf`, 26 p., abrégé **TG** : tableau de garanties Cap'Évolution Santé (p.1-2, daté 11/2025), page « Tout savoir sur le 100 % Santé » (p.4), IPID (p.3 et p.5), descriptif de garanties (p.6-8), exemples de remboursement (p.9-12), notice d'assistance Ressources Mutuelles Assistance (p.13-26, pages 1 à 14 de la notice).
 - `capevo_tns_tg_2026.pdf`, 26 p., abrégé **TG TNS** : présentation Cap'Évolution TNS (p.1), page 100 % Santé (p.2), tableau de garanties TNS (p.3-4, daté 04/2024), IPID (p.5-6), descriptif (p.7-9), exemples (p.10-13), notice d'assistance (p.14-26, pages 1 à 13 seulement : la page 14/14 manque).
 - `capevo_ipid_2026.pdf`, 2 p., abrégé **IPID** (« IPID_CAP_EVOLUTION_2024 », commun aux deux produits).

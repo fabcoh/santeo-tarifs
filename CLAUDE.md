@@ -144,6 +144,13 @@ Reliée au CRM WhatsApp développé par « Manus » (serveur `https://whatsappcr
   nous (date envoyée à l'API, `apicilEffet()` = 1er du mois suivant) ; MCCI : extranet. **Corrigé au passage** : le coupon des besoins
   de la **Mutuelle Verte** (p. 4) imprimait « CAP EVOLUTION » sous « Garantie retenue » — retiré (pypdf, mise à jour incrémentale,
   221 champs inchangés), comme CAP NR, TALIS et LPS le 17/11. Test : scratchpad `w/t_dates.js`.
+- **Cap Évolution, documents 2026 d'Avenir** (Fabrice, 04/12/2026 : « elle a changé les tableaux de garantie et les IPID… tu vas tout faire ? ») :
+  brochures salariés et TNS (11 p., 12/05/2026 : présentation, tableau p.3-5, IPID 2026, exemples) et `IPID_CAP_EVOLUTION_2026`. **Aucune
+  garantie ne change** (relu ligne à ligne) ; ajouts réglementaires VPH et prothèses capillaires. `capevo_tg_2026.pdf` (25 p.) et
+  `capevo_tns_tg_2026.pdf` (24 p.) = brochure + ancienne notice d'assistance RMA (plus fournie par Avenir) ; `capevo_ipid_2026.pdf` remplacé ;
+  bulletins `bulletin_avenir_2026.pdf` (73 p.) et `bulletin_avenir_tns_2026.pdf` (86 p.) : pages 1-6 et champs inchangés (101 / 124), la
+  brochure remplace l'ancienne documentation (descriptif, assistance, statuts, règlement gardés). Image de couverture réduite (CMJN gardé :
+  1,6 Mo au lieu de 4,5). `TAMPONS` refaits (tableau en page 3, index 2). Fiche `avenir_capevolution.md` annotée. Page de dépôt : `APERCU` à refaire.
 - `adhesion.pdf.pdf` : dépôt par erreur, à supprimer.
 - **Avenir Mutuelle, mise à jour du 28/09/2026** (dépôt de Fabrice sur la page de dépôt) : Cap Évolution, Cap Évolution
   TNS, CAP NR, TALIS — tableau de garantie, IPID, notice et bulletin. **Aucune garantie ne change** : les pages de
