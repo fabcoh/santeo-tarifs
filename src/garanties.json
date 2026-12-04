@@ -1,5 +1,5 @@
 {
- "genere": "/tmp/tmptaqvo6_5.js",
+ "genere": "/tmp/tmp6a0o8w3j.js",
  "source": "src/comparateur.html — objets F, EX, COMP, TGNOTE",
  "avertissement": "Synthese des tableaux de garantie. Seuls les documents contractuels (TG, notice, IPID) font foi.",
  "compagnies": {
@@ -2058,7 +2058,15 @@
   },
   "CAPNR": {
    "Tableau de garantie": "https://fabcoh.github.io/santeo-tarifs/docs/capnr_tg_2026.pdf",
-   "IPID": "https://fabcoh.github.io/santeo-tarifs/docs/capnr_ipid_2026.pdf",
+   "IPID": [
+    "https://fabcoh.github.io/santeo-tarifs/docs/capnr_ipid_essentiel_2026.pdf",
+    "https://fabcoh.github.io/santeo-tarifs/docs/capnr_ipid_2026.pdf",
+    "https://fabcoh.github.io/santeo-tarifs/docs/capnr_ipid_2026.pdf",
+    "https://fabcoh.github.io/santeo-tarifs/docs/capnr_ipid_2026.pdf",
+    "https://fabcoh.github.io/santeo-tarifs/docs/capnr_ipid_2026.pdf",
+    "https://fabcoh.github.io/santeo-tarifs/docs/capnr_ipid_2026.pdf",
+    "https://fabcoh.github.io/santeo-tarifs/docs/capnr_ipid_2026.pdf"
+   ],
    "Notice": "https://fabcoh.github.io/santeo-tarifs/docs/capnr_notice_2026.pdf"
   },
   "REV": {
