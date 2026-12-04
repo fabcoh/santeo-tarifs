@@ -192,6 +192,12 @@ Reliée au CRM WhatsApp développé par « Manus » (serveur `https://whatsappcr
   VERALTI ») et pour APRIL (« April-On ou l'API ») sauf Mix et GAN qui ont le leur ; une case « sans objet » accepte quand même
   un PDF. Aperçu 👁 de `bulletin_lps_2026.pdf` ajouté à `APERCU`. Page version 14.
 
+## Mise à jour d'une compagnie — skill `maj-compagnie` (04/12/2026)
+
+- Fabrice : « repérer vraiment tous les endroits… les modifier d'un coup », « toutes les compagnies, c'est comme ça », essai
+  d'abord sur l'année 2027. `.claude/skills/maj-compagnie/SKILL.md` : inventaire (chez nous, relais, CRM WhatsApp, comparateur
+  vert, site, CRM Santéo), particularités par compagnie, relecture, essai 2027 (`DOCS_2027` à construire), ordre de bascule.
+
 ## Bibliothèque des documents — `documents.html` (23/11/2026)
 
 - Fabrice : « ok » pour une page publique qui liste les documents officiels par compagnie puis par produit, **sans les bulletins

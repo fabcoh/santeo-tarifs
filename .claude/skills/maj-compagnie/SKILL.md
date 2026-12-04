@@ -1,16 +1,18 @@
 ---
-name: maj-avenir
-description: Mettre à jour d'un coup TOUS les endroits où passent les documents et les garanties d'Avenir Mutuelle (Cap Évolution salariés et TNS, CAP NR, TALIS, LPS Hospi) — comparateur Claude, bulletins d'adhésion, mails, page « Cette offre m'intéresse », comparateur Santéo (vert), site www.santeo.net, CRM WhatsApp, CRM Santéo, fiches de connaissances — d'abord en essai sur l'année 2027, puis pour tous. À utiliser dès qu'Avenir change un tableau de garantie, un IPID, une notice, un bulletin, des statuts, un règlement ou une grille, ou quand Fabrice dit « Avenir a changé… ».
+name: maj-compagnie
+description: Mettre à jour d'un coup TOUS les endroits où passent les documents et les garanties d'une compagnie (Avenir Mutuelle, MCCI, Mutuelle Verte, Révoluo / REMA, APICIL, APRIL…) — comparateur Claude, bulletins d'adhésion, mails, page « Je souhaite adhérer », comparateur Santéo (vert), site www.santeo.net, CRM WhatsApp, CRM Santéo, fiches de connaissances — d'abord en essai sur l'année 2027, puis pour tous. À utiliser dès qu'une compagnie change un tableau de garantie, un IPID, une notice, un bulletin, un mandat SEPA, des statuts, un règlement ou une grille, ou quand Fabrice dit « la compagnie a changé… ».
 ---
 
-# Mise à jour Avenir Mutuelle — tous les endroits, d'un coup
+# Mise à jour d'une compagnie — tous les endroits, d'un coup
 
 Demande de Fabrice (04/12/2026) : « il faut vraiment mettre tout bien à jour, sinon on risque d'avoir des documents
 différents… repérer vraiment tous les endroits, et ensuite les modifier d'un coup » ; « fais un test d'abord sur
-l'année 2027… s'il y a un problème, on pourra utiliser 2026 ». Pour le simple rangement d'un PDF déposé, le skill
+l'année 2027… s'il y a un problème, on pourra utiliser 2026 » ; puis « et pas que Avenir Mutuelle, toutes les compagnies,
+c'est comme ça ». Écrit d'abord pour Avenir (exemple du 04/12/2026) ; la partie 1 bis donne ce qui change selon la
+compagnie. Pour le simple rangement d'un PDF déposé, le skill
 `ranger-documents` reste la base ; celui-ci ajoute **l'inventaire complet** et **l'ordre de bascule**.
 
-## 1. L'inventaire — où vivent les documents Avenir (vérifié le 04/12/2026)
+## 1. L'inventaire — où vivent les documents (vérifié le 04/12/2026, détaillé sur l'exemple Avenir)
 
 ### A. Chez nous (`fabcoh/santeo-tarifs`) — la source
 | Endroit | Ce qu'il contient | Comment il se met à jour |
@@ -45,6 +47,20 @@ Un nom de fichier qui ne change pas = rien à redéposer.
 | **CRM Santéo** (mail vitrine, `session_01Q3fRAuahstDzubqEz3iRuX`) | `moteur.js`, `tarifs_all.json`, `garanties.json` relus chaque heure ; bulletins ? (dépôt `santeo-crm-coffre` non lisible d'ici) | oui (1 h) | le prévenir ; lui demander s'il a des copies de PDF |
 | GestCom / Universign | reçoivent les bulletins générés | — | rien |
 
+## 1 bis. Ce qui change selon la compagnie
+
+| Compagnie (clés) | PDF dans `docs/` | Bulletin / pièces d'adhésion | Particularités |
+|---|---|---|---|
+| **Avenir** (`CAPEVO`, `CAPEVO_TNS`, `CAPNR`, `TALIS`, `LPSH`) | `capevo_*`, `capevo_tns_*`, `capnr_*`, `talis_*`, `lps_*` | 5 bulletins avec documentation jointe (voir 1.A) | `DOCS.CAPEVO_TNS` à part ; listes `OPTION CHOISIE LISTE` ; « 1 mois offert » (`offre`) |
+| **MCCI** (`MCCINOVA`, `FLEXIA`, `SOLENCIA`) | `mccinova_*`, `flexia_*`, `solencia_*` (tg avec grilles de tarifs, ipid, notice = règlement mutualiste) | **aucun** : adhésion sur l'extranet MCCI (`docs/liens_adhesion.json`) | grilles jointes au tableau : sondage contre `tarifs_all.json` |
+| **Mutuelle Verte** (`MV`) | `mv_tg_2026.pdf` (5 formules), **deux IPID** (`mv_ipid_gci100_300`, `mv_ipid_gci500`), **deux notices** assemblées | `bulletin_mv_2026.pdf` (221 champs) + **`sepa_mv_2026.pdf`** refait par nous (16 champs posés sur l'image) | `DOCS.MV` indexé sur la formule ; `dent` / `dentV` (deux taux prothèses) |
+| **Révoluo / REMA** (`REV`, `RF50`, `RF100`) | `revoluo_tg_2026.pdf` (« Tableau de garantie + notice »), ipid | `bulletin_revoluo_2026.pdf` + `sepa_revoluo_2026.pdf` + **`autorisation_compte_revoluo_2026.pdf`** (CERGAP, ajoutée en p. 2 du SEPA) | renforts dans la colonne « Rev N » (TAMPONS) ; **fermé temporairement depuis le 31/12/2026** (`FERMETURES`) |
+| **APICIL** (`APICIL`) | une plaquette par gamme Équilibre, une pour Sérénité (`apisante_*_tg_2026.pdf`), `apisante_ipid`, `apisante_ni` | aucun PDF : devis et signature par l'API (relais `apicil-devis.php`, `apicil-souscription.php`) | `DOCS.APICIL` indexé sur la formule ; `DOCCROP` (recadrage) ; tarifs = API |
+| **APRIL** (`APRIL`, codes produit) | `april_<code>_tg|ipid|cg|bulletin_2026.pdf` | April-On ou bulletin APRIL (Mix, GAN, Flexi, Optimale) | **pas dans `F`** : `APRIL_GAR`, `APRIL_DOCS`, `APRIL_FERMES`, `APRIL_FIN` dans la page ; publiés dans `garanties.json → april` ; tarifs = API (`april.php`) |
+
+Pour le comparateur vert : ses garanties et tarifs sont des **copies** pour les compagnies de son ancienne base (Avenir,
+Révoluo, Mutuelle Verte, MCCI…) ; APRIL et les PDF sont lus chez nous en direct. Toujours lui donner les valeurs changées.
+
 ## 2. Relire avant tout (rien ne se remplace sans ça)
 
 1. Reconnaître chaque PDF à son contenu (gamme, salariés / TNS, millésime, référence en pied) ; `pdfinfo` (dates, pages).
@@ -70,7 +86,7 @@ But : publier les nouveaux documents sans toucher à ce que voient les clients e
    pages), `interet.php` (liens).
 4. Bascule : soit recopier les fichiers 2027 sous les noms 2026, soit pointer `DOCS` sur les noms 2027. En cas de souci :
    on garde 2026, rien n'a bougé pour les clients.
-(Le 04/12/2026, la mise à jour Cap Évolution a été faite directement sous les noms 2026, garanties inchangées.)
+(Exemple : le 04/12/2026, la mise à jour Cap Évolution a été faite directement sous les noms 2026, garanties inchangées.)
 
 ## 4. Faire tout d'un coup (dans cet ordre)
 
