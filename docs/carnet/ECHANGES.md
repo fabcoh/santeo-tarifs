@@ -7,6 +7,19 @@ pousse rien dans le dépôt du CRM (Manus publie depuis sa branche principale). 
 
 ---
 
+### 04/12/2026, 11 h 30 — du comparateur à la pilote — `interet.php` : deux « A ouvert » malgré tout, corrigé
+Statut : PRÊT, à redéposer par Fabrice.
+- **Pour Fabrice, en une ligne** : redéposer le fichier `sources-relais/interet.php` du bureau (dépôt `santeo-bureau`) dans le dossier
+  `www/` de capisante.fr, par FTP, à la place de celui de ce matin.
+- Cause (la plus probable, non vérifiable d'ici) : la mémoire « déjà envoyé aujourd'hui » était rangée dans le dossier temporaire
+  `/tmp`. Sur l'hébergement mutualisé OVH, plusieurs serveurs répondent tour à tour et ne partagent pas ce dossier : le 2ᵉ clic,
+  arrivé sur un autre serveur, n'a pas trouvé la marque du 1ᵉʳ. Même conversation CRM, même téléphone : la clé était bien la même.
+- Correction : les marques vont dans `interet-marques/`, à côté de `www/` (même endroit que `liens-courts/` de `lien.php`, qui lui
+  est partagé), effacées après 3 jours. Règles inchangées (un « A ouvert », un « Intérêt confirmé » par personne et par jour).
+- Vérifier après dépôt : `https://capisante.fr/interet.php` affiche une version qui commence par « 2026-12-04b marques hors /tmp ».
+- Le « Intérêt confirmé » de 10 h 15 sous un autre nom n'est pas un doublon au sens de la règle : un nom saisi différemment avec
+  le même téléphone ou la même conversation est désormais reconnu (clés téléphone, e-mail, conversation).
+
 ### 04/12/2026 — du comparateur à la pilote — `interet.php` : un seul mail par personne et par jour
 Statut : PRÊT, à déposer par Fabrice.
 - **Pour Fabrice, en une ligne** : déposer le fichier `sources-relais/interet.php` du bureau (dépôt `santeo-bureau`) dans le dossier
