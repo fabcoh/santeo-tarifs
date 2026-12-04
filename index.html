@@ -686,7 +686,7 @@ body:has(#cubox) #sendbar{display:none!important}
     <div><b>*</b> Âge atteint dans l’année (année en cours − année de naissance).</div>
     <div><b>**</b> Les enfants peuvent rester bénéficiaires jusqu’à 28 ans, sous conditions : étudiants, apprentis, ou revenus inférieurs ou égaux au SMIC.</div>
   </div>
-  <div id="buildstamp" data-build="2026-12-04T14:33:22Z" style="text-align:right;font-size:10px;color:var(--muted);margin-top:14px">version 2026-12-04T14:33:22Z</div>
+  <div id="buildstamp" data-build="2026-12-04T15:54:47Z" style="text-align:right;font-size:10px;color:var(--muted);margin-top:14px">version 2026-12-04T15:54:47Z</div>
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -2103,8 +2103,10 @@ function buildHead(){
 // Bascule : recopier dans DOCS, renommer les fichiers, vider ces deux tables.
 const DOCS_2027={
 };
-const BULLETINS_2027={};
-// Année de la ligne dont on génère l'adhésion (posée par fillAdh) ; fichierAn(nom ou adresse) rend le fichier 2027 s'il existe.
+const BULLETINS_2027={  // règlements mutualistes et notice TNS d'Avenir adoptés les 02/04 et 18/09/2026, en vigueur au 01/01/2027 (Fabrice, 04/12/2026)
+  "bulletin_avenir_2026.pdf":"bulletin_avenir_2027.pdf","bulletin_avenir_tns_2026.pdf":"bulletin_avenir_tns_2027.pdf",
+  "bulletin_capnr_2026.pdf":"bulletin_capnr_2027.pdf","bulletin_talis_2026.pdf":"bulletin_talis_2027.pdf"};
+// Année de l'adhésion générée (posée par fillAdh : ligne 2027 ou date d'effet à partir du 01/01/2027) ; fichierAn(nom ou adresse) rend le fichier 2027 s'il existe.
 let ADH_AN=2026;
 function fichierAn(u){ if(ADH_AN!==2027) return u; const n=String(u).split("/").pop(), n27=BULLETINS_2027[n]; return n27?String(u).slice(0,-n.length)+n27:u; }
 const DOCS={
@@ -3129,7 +3131,7 @@ async function fillAdhREV(r,st,g){
   return pdf;
 }
 async function fillAdh(r,ov){
-  const st=document.getElementById("astat"); st.textContent="Génération…"; ADH_AN=r&&r.an===2027?2027:2026;
+  const st=document.getElementById("astat"); st.textContent="Génération…"; ADH_AN=(r&&r.an===2027)||(((typeof isoDate==="function"&&isoDate((document.getElementById("aeff")||{}).value||""))||"")>="2027-01-01")?2027:2026;   // ligne 2027 ou effet en 2027
   try{
     const g=id=>{const e=document.getElementById(id);return e?e.value.trim():"";};
     if(typeof PDFLib==="undefined"){st.textContent="Librairie PDF non chargée (connexion requise).";return;}
