@@ -196,12 +196,15 @@ function libelleDoc(k){
 // reg (facultatif) : régime du prospect. Une gamme dont les TNS relèvent d'un autre produit
 // (Cap Evolution TNS chez Avenir) porte une entrée « CLE_TNS » ; vide, elle ne publie aucun
 // document plutôt que ceux des salariés — jamais de lien vers un document qui ne la concerne pas.
-function documents(G,key,fi,reg){
-  const D=G.documents||{};
-  const d=(/^TNS/.test(reg||"")&&D[key+"_TNS"]!==undefined)?D[key+"_TNS"]:D[key]; if(!d) return [];
+// an (facultatif) : 2027 → les documents de G.documents2027 (essai d'une mise à jour sur les seules lignes 2027,
+// skill maj-compagnie) remplacent, pièce par pièce, ceux de G.documents ; ce qui n'y est pas reste celui de 2026.
+function documents(G,key,fi,reg,an){
+  const D=G.documents||{}, k=(/^TNS/.test(reg||"")&&D[key+"_TNS"]!==undefined)?key+"_TNS":key;
+  const d=D[k], d27=an===2027&&G.documents2027?G.documents2027[k]:undefined;   // même produit (TNS ou non) les deux années
+  const fusion=Object.assign({},d||{},d27||{}); if(!d&&!d27) return [];
   const out=[];
-  for(const k of Object.keys(d)){
-    const v=d[k], url=Array.isArray(v)?v[fi]:v;
+  for(const k of Object.keys(fusion)){
+    const v=fusion[k], url=Array.isArray(v)?v[fi]:v;
     if(url) out.push({libelle:libelleDoc(k),url:url});
   }
   return out;
@@ -222,7 +225,7 @@ function pied(G,cols,note,reco,reg){
   const av=c?atouts(G,c.key,c.fi):"";
   const blocs=cols.map(x=>{
     const g=G.gammes[x.key]; if(!g) return "";
-    const liens=documents(G,x.key,x.fi,reg)
+    const liens=documents(G,x.key,x.fi,reg,x.an)
       .map(d=>'<a class="tgdoc" href="'+d.url+'" target="_blank" rel="noopener">'+d.libelle+'</a>')
       .join(' <span class="tgsep">·</span> ');
     const nr=g.resp===false?'<b class="tgnr">Contrat NON responsable.</b> ':'';

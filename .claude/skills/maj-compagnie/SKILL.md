@@ -78,13 +78,22 @@ Révoluo, Mutuelle Verte, MCCI…) ; APRIL et les PDF sont lus chez nous en dire
 But : publier les nouveaux documents sans toucher à ce que voient les clients en 2026.
 1. Ranger les nouveaux PDF sous un **nom 2027** (`capevo_tg_2027.pdf`, `capevo_ipid_2027.pdf`, `bulletin_avenir_2027.pdf`…),
    les anciens restent en `_2026`.
-2. Les brancher **seulement sur les lignes « 2027 »** du comparateur (case « Tarifs ☐ 2027 », `r.an===2027`) :
-   **à construire la 1re fois** — une table `DOCS_2027` consultée par `docsDe(r)` / `Tableau.documents` / `pdfsTarifs` /
-   `DOSSIER` quand `r.an===2027`, publiée dans `garanties.json` sous `documents2027` (sans toucher `documents`,
-   que lisent les autres). Prévenir le CRM WhatsApp et le comparateur vert avant d'ajouter la clé.
+2. Les brancher **seulement sur les lignes « 2027 »** du comparateur (case « Tarifs ☐ 2027 », `r.an===2027`) — **en place
+   depuis le 04/12/2026**, dans `src/comparateur.html` à côté de `DOCS` :
+   - `DOCS_2027` : mêmes clés et même forme que `DOCS` (`CAPEVO`, `CAPEVO_TNS`, valeur = adresse ou tableau indexé sur la
+     formule). Seules les pièces écrites remplacent celles de 2026 ; les autres restent. `Tableau.documents(G,key,fi,reg,an)`
+     s'en sert pour 👁, détail, bas du tableau, texte WhatsApp, courrier et pièces jointes (donc le tampon : **ajouter les
+     `TAMPONS` du nouveau fichier**, rangés par nom de fichier). Garder la déclaration sur plusieurs lignes (`build.py` la lit).
+   - `BULLETINS_2027` : nom de fichier 2026 → nom 2027 (`"bulletin_avenir_2026.pdf":"bulletin_avenir_2027.pdf"`, aussi
+     `bulletin_mv_…`, `sepa_…`, `bulletin_revoluo_…`, `autorisation_compte_…`, annexes LPS). `fillAdh` pose `ADH_AN` ;
+     `fichierAn()` choisit le fichier.
+   - Publié dans `garanties.json → documents2027` (vide sinon) ; `documents` ne bouge pas. Le CRM WhatsApp et le
+     comparateur vert ont été prévenus de la clé le 04/12/2026 ; ils ne la lisent pas (leurs documents restent 2026).
+   - **Limites** : `interet.php`, le site, `documents.html` et le comparateur vert montrent toujours `documents` (2026).
 3. Tester sur 2027 : 👁, tableau de garantie + image, mail à `fcohen@` (pièces jointes, tampon), bulletin généré (champs,
    pages), `interet.php` (liens).
-4. Bascule : soit recopier les fichiers 2027 sous les noms 2026, soit pointer `DOCS` sur les noms 2027. En cas de souci :
+4. Bascule : recopier les entrées de `DOCS_2027` dans `DOCS` (ou les fichiers 2027 sous les noms 2026), recopier les
+   `TAMPONS`, remplacer les noms de bulletins, puis vider `DOCS_2027` / `BULLETINS_2027`. En cas de souci :
    on garde 2026, rien n'a bougé pour les clients.
 (Exemple : le 04/12/2026, la mise à jour Cap Évolution a été faite directement sous les noms 2026, garanties inchangées.)
 

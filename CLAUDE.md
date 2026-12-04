@@ -196,7 +196,10 @@ Reliée au CRM WhatsApp développé par « Manus » (serveur `https://whatsappcr
 
 - Fabrice : « repérer vraiment tous les endroits… les modifier d'un coup », « toutes les compagnies, c'est comme ça », essai
   d'abord sur l'année 2027. `.claude/skills/maj-compagnie/SKILL.md` : inventaire (chez nous, relais, CRM WhatsApp, comparateur
-  vert, site, CRM Santéo), particularités par compagnie, relecture, essai 2027 (`DOCS_2027` à construire), ordre de bascule.
+  vert, site, CRM Santéo), particularités par compagnie, relecture, essai 2027, ordre de bascule.
+- **Documents 2027 en essai** (Fabrice, 04/12/2026 : « fais-le maintenant ») : `DOCS_2027` (même forme que `DOCS`, pièce par pièce) et
+  `BULLETINS_2027` (fichier 2026 → 2027) dans la page ; seules les lignes 2027 les prennent (`Tableau.documents(…, an)`, `ADH_AN` /
+  `fichierAn()` dans `fillAdh`). Publié en `garanties.json → documents2027` ; `documents` inchangé. Vides aujourd'hui. Test : scratchpad `t_docs27.js`.
 
 ## Bibliothèque des documents — `documents.html` (23/11/2026)
 

@@ -58,6 +58,7 @@ def ecrire_garanties():
         _bloc("TGNOTE", "const TGNOTE={"),
         _bloc("LIMITES", "const LIMITES={"),
         _bloc("DOCS", "const DOCS={"),
+        _bloc("DOCS_2027", "const DOCS_2027={"),
         _bloc("COMP", "const COMP={"),
     ])
     # APRIL (Fabrice, 14/11/2026 : « oui ») : la page pose F.APRIL / EX.APRIL a l'execution, fi = rang x 100 + niveau.
@@ -108,7 +109,7 @@ console.log(JSON.stringify({
   source: "src/comparateur.html — objets F, EX, COMP, TGNOTE",
   avertissement: "Synthese des tableaux de garantie. Seuls les documents contractuels (TG, notice, IPID) font foi.",
   compagnies: COMP, postes, gammes: F, extras: EX, notes: TGNOTE,
-  limites: LIMITES, documents: DOCS, april: aprilOut,
+  limites: LIMITES, documents: DOCS, documents2027: DOCS_2027, april: aprilOut,
 }, null, 1));
 """
     with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as fh:

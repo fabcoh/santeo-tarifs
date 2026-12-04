@@ -885,6 +885,16 @@ function buildHead(){
 // Documents contractuels par gamme. Une valeur est une adresse, ou un tableau indexé
 // sur la formule quand le document en dépend : plaquettes APICIL par gamme Équilibre,
 // IPID distinct pour GCI 100-300 (responsable) et pour GCI 500 (non responsable).
+// Documents 2027 en essai (skill maj-compagnie) : mêmes clés et même forme que DOCS ; seules les lignes 2027 du
+// comparateur les montrent (case « Tarifs 2027 »), pièce par pièce, le reste reste celui de DOCS. Bulletins : BULLETINS_2027
+// (fichier 2026 → fichier 2027). Publiés dans garanties.json sous « documents2027 » ; « documents » ne bouge pas.
+// Bascule : recopier dans DOCS, renommer les fichiers, vider ces deux tables.
+const DOCS_2027={
+};
+const BULLETINS_2027={};
+// Année de la ligne dont on génère l'adhésion (posée par fillAdh) ; fichierAn(nom ou adresse) rend le fichier 2027 s'il existe.
+let ADH_AN=2026;
+function fichierAn(u){ if(ADH_AN!==2027) return u; const n=String(u).split("/").pop(), n27=BULLETINS_2027[n]; return n27?String(u).slice(0,-n.length)+n27:u; }
 const DOCS={
   MCCINOVA:{"Tableau de garantie": "https://fabcoh.github.io/santeo-tarifs/docs/mccinova_tg_2026.pdf", "IPID": "https://fabcoh.github.io/santeo-tarifs/docs/mccinova_ipid_2026.pdf", "Notice": "https://fabcoh.github.io/santeo-tarifs/docs/mccinova_notice_2026.pdf"},
   FLEXIA:{"Tableau de garantie": "https://fabcoh.github.io/santeo-tarifs/docs/flexia_tg_2026.pdf", "IPID": "https://fabcoh.github.io/santeo-tarifs/docs/flexia_ipid_2026.pdf", "Notice": "https://fabcoh.github.io/santeo-tarifs/docs/flexia_notice_2026.pdf"},
@@ -939,7 +949,7 @@ const INFO={"APICIL":[["Adhésion", [["Âge d'adhésion", ["16 ans et plus", "16
 function regimeActuel(){ const e=document.getElementById("regime"); return e?e.value:"SAL"; }
 function docsDe(r){
   const o={};
-  for(const d of Tableau.documents(GAR,r.key,r.fi,regimeActuel())) o[d.libelle]=d.url;
+  for(const d of Tableau.documents(GAR,r.key,r.fi,regimeActuel(),r.an)) o[d.libelle]=d.url;
   return o;
 }
 
@@ -1616,7 +1626,7 @@ function showAdh(r){
 const MVBULLETIN=["docs/bulletin_mv_2026.pdf","https://fabcoh.github.io/santeo-tarifs/docs/bulletin_mv_2026.pdf"];
 async function loadMVBytes(){
   let last;
-  for(const u of MVBULLETIN){
+  for(const u of MVBULLETIN.map(fichierAn)){
     try{ const rp=await fetch(u,{cache:"force-cache"}); if(rp.ok) return new Uint8Array(await rp.arrayBuffer()); last="HTTP "+rp.status; }
     catch(e){ last=e&&e.message||String(e); }
   }
@@ -1727,7 +1737,7 @@ async function fillAdhMV(r,st,g){
 const SEPAMV=["docs/sepa_mv_2026.pdf","https://fabcoh.github.io/santeo-tarifs/docs/sepa_mv_2026.pdf"];
 async function fillSepaMV(g){
   let bytes=null,last="";
-  for(const u of SEPAMV){
+  for(const u of SEPAMV.map(fichierAn)){
     try{ const rp=await fetch(u,{cache:"force-cache"}); if(rp.ok){bytes=new Uint8Array(await rp.arrayBuffer());break;} last="HTTP "+rp.status; }
     catch(e){ last=e&&e.message||String(e); }
   }
@@ -1754,7 +1764,7 @@ const isREV=k=>REVKEYS.includes(k);
 const REVBULLETIN=["docs/bulletin_revoluo_2026.pdf","https://fabcoh.github.io/santeo-tarifs/docs/bulletin_revoluo_2026.pdf"];
 async function loadREVBytes(){
   let last;
-  for(const u of REVBULLETIN){
+  for(const u of REVBULLETIN.map(fichierAn)){
     try{ const rp=await fetch(u,{cache:"force-cache"}); if(rp.ok) return new Uint8Array(await rp.arrayBuffer()); last="HTTP "+rp.status; }
     catch(e){ last=e&&e.message||String(e); }
   }
@@ -1763,7 +1773,7 @@ async function loadREVBytes(){
 const SEPABULLETIN=["docs/sepa_revoluo_2026.pdf","https://fabcoh.github.io/santeo-tarifs/docs/sepa_revoluo_2026.pdf"];
 async function loadSEPABytes(){
   let last;
-  for(const u of SEPABULLETIN){
+  for(const u of SEPABULLETIN.map(fichierAn)){
     try{ const rp=await fetch(u,{cache:"force-cache"}); if(rp.ok) return new Uint8Array(await rp.arrayBuffer()); last="HTTP "+rp.status; }
     catch(e){ last=e&&e.message||String(e); }
   }
@@ -1822,7 +1832,7 @@ async function fillSepaREV(g){
 const AUTORISATION=["docs/autorisation_compte_revoluo_2026.pdf","https://fabcoh.github.io/santeo-tarifs/docs/autorisation_compte_revoluo_2026.pdf"];
 async function loadAutorisationBytes(){
   let last;
-  for(const u of AUTORISATION){
+  for(const u of AUTORISATION.map(fichierAn)){
     try{ const rp=await fetch(u,{cache:"force-cache"}); if(rp.ok) return new Uint8Array(await rp.arrayBuffer()); last="HTTP "+rp.status; }
     catch(e){ last=e&&e.message||String(e); }
   }
@@ -1907,7 +1917,7 @@ async function fillAdhREV(r,st,g){
   return pdf;
 }
 async function fillAdh(r,ov){
-  const st=document.getElementById("astat"); st.textContent="Génération…";
+  const st=document.getElementById("astat"); st.textContent="Génération…"; ADH_AN=r&&r.an===2027?2027:2026;
   try{
     const g=id=>{const e=document.getElementById(id);return e?e.value.trim():"";};
     if(typeof PDFLib==="undefined"){st.textContent="Librairie PDF non chargée (connexion requise).";return;}
@@ -1959,7 +1969,7 @@ async function fillAdh(r,ov){
     const DOSSIER={CAPEVO:tnsDossier?"bulletin_avenir_tns_2026.pdf":"bulletin_avenir_2026.pdf",CAPNR:"bulletin_capnr_2026.pdf",TALIS:"bulletin_talis_2026.pdf",LPSH:"bulletin_lps_2026.pdf"}[r.key];
     let bytes=null;
     if(DOSSIER){
-      for(const u of ["docs/"+DOSSIER,"https://fabcoh.github.io/santeo-tarifs/docs/"+DOSSIER]){
+      for(const u of ["docs/"+DOSSIER,"https://fabcoh.github.io/santeo-tarifs/docs/"+DOSSIER].map(fichierAn)){
         try{const rp=await fetch(u,{cache:"force-cache"});if(rp.ok){bytes=new Uint8Array(await rp.arrayBuffer());break;}}catch(e){}
       }
       if(!bytes)st.textContent="⚠ Dossier complet injoignable — bulletin seul généré. ";
@@ -2039,7 +2049,7 @@ async function fillAdh(r,ov){
       const miss=[];
       for(const nme of ANNEX[r.key]){
         let b=null;
-        for(const u of ["docs/"+nme,"https://fabcoh.github.io/santeo-tarifs/docs/"+nme]){
+        for(const u of ["docs/"+nme,"https://fabcoh.github.io/santeo-tarifs/docs/"+nme].map(fichierAn)){
           try{const rp=await fetch(u,{cache:"force-cache"});if(rp.ok){b=new Uint8Array(await rp.arrayBuffer());break;}}catch(e){}
         }
         if(!b){miss.push(nme);continue;}
@@ -2854,7 +2864,7 @@ const eur=v=>v==null?"—":v.toLocaleString("fr-FR",{minimumFractionDigits:2,max
 const sel={MCCINOVA:false,FLEXIA:false,SOLENCIA:false,CAPEVO:false,CAPNR:false,LPSH:false,REV:false,RF50:false,RF100:false,MV:false,TALIS:false,APICIL:false,APRIL:false};
 const COMP={MCCINOVA:'MCCI',FLEXIA:'MCCI',SOLENCIA:'MCCI',CAPEVO:'AVENIR M.',CAPNR:'AVENIR M.',LPSH:'AVENIR M.',REV:'REMA',RF50:'REMA',RF100:'REMA',TALIS:'AVENIR M.',MV:'M. VERTE',APICIL:'APICIL',APRIL:'APRIL'};
 // Garanties remises aux modules partagés : même jeu que src/garanties.json.
-const GAR={gammes:F,extras:EX,compagnies:COMP,limites:LIMITES,documents:DOCS,notes:TGNOTE};
+const GAR={gammes:F,extras:EX,compagnies:COMP,limites:LIMITES,documents:DOCS,documents2027:DOCS_2027,notes:TGNOTE};
 const on=k=>Object.values(sel).some(v=>v)?sel[k]:true; // aucune coche = toutes les gammes ; coche(s) = uniquement celles-là
 let openKeys=new Set();
 
@@ -3300,7 +3310,7 @@ function offreTxt(r,full){
     }
     if(lines.length)s+="\n"+lines.join("\n");
     // Une image n'est jamais cliquable : les liens voyagent dans le texte du message.
-    for(const d of Tableau.documents(GAR,r.key,r.fi,regimeActuel())) s+="\n   "+d.libelle+" : "+d.url;
+    for(const d of Tableau.documents(GAR,r.key,r.fi,regimeActuel(),r.an)) s+="\n   "+d.libelle+" : "+d.url;
     const lim=Tableau.limites(GAR,r.key,r.fi);
     if(lim) s+="\n   À noter : "+lim;
   }
@@ -3904,7 +3914,7 @@ function mailTableau(cols){
             prix:r?eur(r.total):"", prix2027:(r&&r.prix2027!=null)?eur(r.prix2027):"", reco:RECO===(Tableau.cle(c)),
             // Dans le courrier, sous chaque colonne : GARANTIES puis IPID - NOTICE, rien d'autre (Fabrice, 05/10/2026 : conditions
             // générales et demande d'adhésion APRIL retirées). La fenêtre « Vérifier » de la page les garde.
-            docs:Tableau.documents(GAR,c.key,c.fi,regimeActuel()).filter(d=>!/^(Conditions générales|Demande d.adhésion)/i.test(d.libelle||d[0]||"")), limites:nr+(lim||"")};
+            docs:Tableau.documents(GAR,c.key,c.fi,regimeActuel(),c.an).filter(d=>!/^(Conditions générales|Demande d.adhésion)/i.test(d.libelle||d[0]||"")), limites:nr+(lim||"")};
   });
   return {colonnes:colonnes,lignes:lignes};
 }

@@ -1,5 +1,5 @@
 {
- "genere": "/tmp/tmpl32gkwc7.js",
+ "genere": "/tmp/tmptaqvo6_5.js",
  "source": "src/comparateur.html — objets F, EX, COMP, TGNOTE",
  "avertissement": "Synthese des tableaux de garantie. Seuls les documents contractuels (TG, notice, IPID) font foi.",
  "compagnies": {
@@ -2129,6 +2129,7 @@
    "Notice": "https://fabcoh.github.io/santeo-tarifs/docs/talis_notice_2026.pdf"
   }
  },
+ "documents2027": {},
  "april": {
   "avertissement": "Produits APRIL : une entree par code produit APRIL (celui du relais april.php). Tableaux par niveau : indice 0 = niveau 1. fi = rang x 100 + niveau est l'identifiant de la ligne APRIL dans le comparateur.",
   "gammes": {

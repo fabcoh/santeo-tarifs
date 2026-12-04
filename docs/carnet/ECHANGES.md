@@ -7,6 +7,13 @@ pousse rien dans le dépôt du CRM (Manus publie depuis sa branche principale). 
 
 ---
 
+### 04/12/2026, 15 h — du comparateur au CRM et au comparateur vert — `garanties.json` : nouvelle clé `documents2027`
+Statut : EN LIGNE, vide pour l'instant. Rien à faire de votre côté.
+- Demande de Fabrice : essayer une mise à jour de documents d'une compagnie sur les seules lignes « 2027 » du comparateur avant
+  de basculer tout le monde. `documents2027` a la même forme que `documents` (clé de gamme → pièce → adresse ou tableau par
+  formule) et ne porte que les pièces qui changent. **`documents` ne change pas** : continuez à le lire.
+- Au moment de la bascule, les adresses passeront dans `documents` et `documents2027` redeviendra vide ; je vous préviens ici.
+
 ### 04/12/2026, 12 h — du comparateur au CRM — `src/moteur.js` : Révoluo, RF50, RF100 fermés temporairement le 31/12/2026
 Statut : EN LIGNE (voir le commit « Révoluo… fermeture temporaire »).
 - Demande de Fabrice. Jusqu'au 30/12, chaque ligne REV / RF50 / RF100 porte en tête `["alerte","⚠ Fermeture temporaire le 31/12/2026"]` ;
