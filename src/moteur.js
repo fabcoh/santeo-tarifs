@@ -336,7 +336,7 @@ function calculerUn(e){
     apr.produits.forEach(p=>(p.niveaux||[]).forEach(x=>{
       const fi=p.idx*100+x.niv;
       const connu=["hospO","hospN","honoO","honoN","dent","opt","ch","md"].some(c=>g(c,fi)!==NC);
-      const chips=[p.resp===true?["resp","Responsable"]:["nr","Non responsable"]].concat(connu?[]:[["info","Garanties non vérifiées"]])
+      const chips=(p.alerte?[["alerte",p.alerte]]:[]).concat([p.resp===true?["resp","Responsable"]:["nr","Non responsable"]]).concat(connu?[]:[["info","Garanties non vérifiées"]])
         .concat(apr.famille?[["info","Tarif famille à confirmer"]]:[]);
       rows.push({key:"APRIL",fi:fi,ins:"april",resp:p.resp===true,gamme:"APRIL "+p.nom,formule:"Niv. "+x.niv,april:p.code,
         hospO:g("hospO",fi),hospN:g("hospN",fi),honoO:g("honoO",fi),honoN:g("honoN",fi),dent:g("dent",fi),opt:g("opt",fi),

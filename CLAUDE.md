@@ -1553,6 +1553,10 @@ Reliée au CRM WhatsApp développé par « Manus » (serveur `https://whatsappcr
   `april.php` `2026-11-24 Cap Sante + (code APRIL SanteCps)` porte `'api' => 'SanteCps'` (source : bureau `sources-relais/april.php`).
   **Déposé et vérifié le 24/11/2026** (appels réels, Paris 11ᵉ, effet 01/12/2026) : 60 ans seul 69,04 → 144,30 € (niv. 1 → 5) ; couple 60/58 ans
   122,71 → 256,72 € ; 40 ans seul 51,12 → 107,24 €.
+  **APRIL Santé Sérénité (= « Cap Sérénité », `SanteCapSerenite`) fermé le 30/12/2026** (mail d'APRIL aux partenaires, transmis par
+  Fabrice le 04/12/2026 : adhésions à finaliser avant, aucune reprise de projet ensuite) : `APRIL_FIN` dans la page ; jusqu'au 29/12,
+  pastille rouge « ⚠ Fermé le 30/12/2026 : adhésion à finaliser avant » sur chaque ligne (champ `alerte` du produit passé à
+  `moteur.js`, nouvelle chip `alerte` en tête) ; dès le 30/12, le produit passe seul dans `APRIL_FERMES` (barré, jamais tarifé).
   Restent ouverts : mode automatique du CRM qui écarte APRIL, IPID Flexi Complète, kits Simply / Pro Privilège.
   **↗ April-On marche en production** (09/10/2026, projet de Laura Jaouad ouvert dans April-On : Santé Mix Hospit 01 · FDS 01, 59,14 €,
   30/10, bouton « Adhérer »). Trois corrections du relais pour y arriver : niveau **« 01 » par garantie** même pour Mix / Flexi
