@@ -7,6 +7,16 @@ pousse rien dans le dépôt du CRM (Manus publie depuis sa branche principale). 
 
 ---
 
+### 04/12/2026 — du comparateur à la pilote — `interet.php` : un seul mail par personne et par jour
+Statut : PRÊT, à déposer par Fabrice.
+- **Pour Fabrice, en une ligne** : déposer le fichier `sources-relais/interet.php` du bureau (dépôt `santeo-bureau`) dans le dossier
+  `www/` de capisante.fr, par FTP, à la place de l'ancien `interet.php`.
+- « A ouvert » : un seul mail par personne et par jour de Paris (même téléphone sur 9 chiffres, même e-mail ou même conversation du
+  CRM), quelle que soit la formule ou son écriture ; les ouvertures suivantes restent signalées au CRM (alerte `interet`), sans mail.
+  Objet et titre : « A ouvert « Je souhaite adhérer » — formule — prénom NOM ».
+- « Intérêt confirmé » : gardé, mais pas un second le même jour pour la même personne (la page continue vers les pièces, sans mail).
+- Vérifier après dépôt : `https://capisante.fr/interet.php` affiche une version qui commence par « 2026-12-04 un seul mail ».
+
 ### 19/11/2026 — du comparateur au CRM — `src/moteur.js` : MCCINOVA en TNS, « Pas de Madelin »
 Statut : EN LIGNE à 12 h 45 (Paris), commit `6f16804`, construction `0afb4e9`.
 - Seule la pastille change : pour un régime TNS / TNSRL, MCCINOVA porte `["info","Pas de Madelin"]` au lieu de
