@@ -175,6 +175,11 @@ Reliée au CRM WhatsApp développé par « Manus » (serveur `https://whatsappcr
   `DOCS.CAPNR.IPID` indexé sur la formule ; `bulletin_capnr_2026.pdf` (76 p., 130 champs) = p. 1-6 + brochure + ancien descriptif + IPID +
   exemples + assistance 2026 + statuts + règlement NR 2026-2027. Couverture réduite (CMJN). `TAMPONS` CAP NR en page 3 (index 2), y 735,6
   (vérifié à l'image). Retiré de `BULLETINS_2027` (reste TALIS). Le zip portait aussi la notice TNS : sans objet pour CAP NR. Page de dépôt v21.
+  **TALIS (zip « 2026. IPID Talis », même jour)** : brochure TALIS 2026 (4 p.) + IPID `IPID_TALIS_2026` ; **garanties inchangées** (libellés
+  précisés : parodontologie / endodontie 2 actes par an, vue basse assimilée aux progressifs). `talis_tg_2026.pdf` = brochure p. 1-2 +
+  ancien descriptif + IPID 2026 (5 p., `TAMPONS` inchangés, mêmes positions) ; `bulletin_talis_2026.pdf` (49 p., 109 champs) = p. 1-6 +
+  ce tableau + statuts + règlement NR 2026-2027. **`BULLETINS_2027` est vide** et le rappel du 01/01/2027 supprimé : les 4 bulletins Avenir
+  portent déjà les nouveaux textes ; les fichiers `_2027` restent dans `docs/` sans usage. Page de dépôt v22. Reste LPS Hospi.
 - `adhesion.pdf.pdf` : dépôt par erreur, à supprimer.
 - **Avenir Mutuelle, mise à jour du 28/09/2026** (dépôt de Fabrice sur la page de dépôt) : Cap Évolution, Cap Évolution
   TNS, CAP NR, TALIS — tableau de garantie, IPID, notice et bulletin. **Aucune garantie ne change** : les pages de
