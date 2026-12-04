@@ -165,6 +165,10 @@ Reliée au CRM WhatsApp développé par « Manus » (serveur `https://whatsappcr
   ligne CAPEVO à jour (version 19). Comparateur vert : prié de remplacer `adhesion.fdf.pdf` et `IPID.pdf` de l'ancien site. CRM WhatsApp :
   aucun code ne remplit le bulletin (lien `bulletins_offre`), rien à changer. CRM Santéo : question posée (copies locales ?). **Au
   01/01/2027 : recopier les 4 bulletins `_2027` sous les noms `_2026`** (rappel programmé à 8 h) — tous les outils suivent alors seuls.
+  **Puis, même jour (Fabrice : « tu mets tout à jour maintenant »)** : plus d'attente du 01/01 pour Cap Évolution — `bulletin_avenir_2026.pdf`
+  (75 p.) et `bulletin_avenir_tns_2026.pdf` (87 p., 123 champs = ceux de l'ancien `adhesion.fdf.pdf` TNS du zip de Fabrice) portent déjà
+  le règlement / la notice TNS du 02/04 et 18/09/2026 ; retirés de `BULLETINS_2027` (restent CAP NR et TALIS). Le zip TNS contenait aussi
+  le règlement « garanties responsables » : non ajouté au bulletin TNS, qui a sa propre notice TNS (comme l'ancien). Page de dépôt v20.
 - `adhesion.pdf.pdf` : dépôt par erreur, à supprimer.
 - **Avenir Mutuelle, mise à jour du 28/09/2026** (dépôt de Fabrice sur la page de dépôt) : Cap Évolution, Cap Évolution
   TNS, CAP NR, TALIS — tableau de garantie, IPID, notice et bulletin. **Aucune garantie ne change** : les pages de
