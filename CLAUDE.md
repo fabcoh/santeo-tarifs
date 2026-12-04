@@ -151,6 +151,14 @@ Reliée au CRM WhatsApp développé par « Manus » (serveur `https://whatsappcr
   bulletins `bulletin_avenir_2026.pdf` (73 p.) et `bulletin_avenir_tns_2026.pdf` (86 p.) : pages 1-6 et champs inchangés (101 / 124), la
   brochure remplace l'ancienne documentation (descriptif, assistance, statuts, règlement gardés). Image de couverture réduite (CMJN gardé :
   1,6 Mo au lieu de 4,5). `TAMPONS` refaits (tableau en page 3, index 2). Fiche `avenir_capevolution.md` annotée. Page de dépôt : `APERCU` à refaire.
+- **Avenir, documents reçus le 04/12/2026** (Fabrice : « lance les deux, au 1er janvier 2027 ») : (1) **notice d'assistance « à compter du
+  01/01/2026 »** (14 p.) à la place de celle du 01/01/2024, tout de suite, dans `capevo_tg_2026.pdf`, `capevo_tns_tg_2026.pdf` (24 → 25 p.,
+  il lui manquait la dernière page), `capnr_tg_2026.pdf` et les bulletins Cap Évolution, TNS, CAP NR (pikepdf, champs inchangés, `TAMPONS`
+  inchangés) ; (2) **règlements mutualistes R et NR et notice TNS adoptés les 02/04 et 18/09/2026, en vigueur au 01/01/2027** : premiers
+  bulletins 2027 — `bulletin_avenir_2027.pdf` (75 p.), `bulletin_avenir_tns_2027.pdf` (87 p.), `bulletin_capnr_2027.pdf` (74 p.),
+  `bulletin_talis_2027.pdf` (49 p.), pages 1-6 et champs identiques, règlement / notice remplacés en fin de fichier. `BULLETINS_2027` les
+  prend pour une ligne 2027 **ou une date d'effet à partir du 01/01/2027** (`ADH_AN`). LPS (6 p.) sans règlement : inchangé. Les bulletins
+  2026 restent pour les effets 2026. Fiches Avenir annotées. Test : scratchpad `w/t_adh27.js`.
 - `adhesion.pdf.pdf` : dépôt par erreur, à supprimer.
 - **Avenir Mutuelle, mise à jour du 28/09/2026** (dépôt de Fabrice sur la page de dépôt) : Cap Évolution, Cap Évolution
   TNS, CAP NR, TALIS — tableau de garantie, IPID, notice et bulletin. **Aucune garantie ne change** : les pages de

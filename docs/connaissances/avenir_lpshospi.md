@@ -207,6 +207,13 @@ Valeurs lues sur l'image de la page (LPS p.2). BR = base de remboursement de la 
 
 ## Assistance RMA
 
+> **Mise à jour du 04/12/2026** : la notice d'assistance des documents est désormais celle **« à compter du 01/01/2026 »** (14 p., reçue
+> d'Avenir le 04/12/2026), à la place de celle du 01/01/2024. Mêmes services et mêmes plafonds, même numéro (09 69 36 88 20) ; les
+> documents médicaux vont à **justificatifs@vyv-es.fr** (et non plus medecinconseil@rmassistance.fr) ; « Conseils, écoute, orientation »
+> devient « Écoute et accompagnement personnalisés », « Conseil social » « Accompagnement social » ; l'immobilisation imprévue (+ 5 j) ou
+> prévue (+ 10 j) ouvre les mêmes aides que l'hospitalisation ; prestations à domicile du lundi au vendredi. Le détail ci-dessous vient de
+> l'ancienne notice : à relire contre la nouvelle avant d'affirmer un chiffre.
+
 - Le tableau LPS Hospi annonce « Prestations garanties par Ressources Mutuelles Assistance (RMA) : OUI » (LPS p.2), et cite « Garde des enfants ou des personnes dépendantes à charge. Avance des frais médicaux à l'étranger… » (LPS p.2).
 - Le descriptif LPS Hospi (DG p.1) cite : rapatriement vers une structure médicale proche du domicile, transport d'un proche au chevet, frais médicaux et d'hospitalisation à l'étranger, assistance psychologique ; immobilisé à domicile ou hospitalisé plus de 24 heures : garde des enfants et conduite à l'école, aide-ménagère, garde des animaux, cours à domicile, remboursement des frais de télévision. Assureur : RMA, 46 rue du Moulin, BP 62127, 44121 Vertou Cedex. **Montants et plafonds : renvoyés à « la notice d'information spécifique », absente du dossier LPS.**
 - **Le détail chiffré de cette assistance n'est pas dans les documents LPS Hospi.** La seule notice RMA du dossier est la notice « Avenir Mutuelle Santé », jointe au tableau CAP NR ; elle couvre « l'Adhérent à AVENIR MUTUELLE » et ses ayants droit (RMA p.18, « 4 sur 14 »). Rien dans les documents LPS ne confirme que c'est la même notice : **à faire confirmer par Avenir Mutuelle avant de l'annoncer à un prospect.**

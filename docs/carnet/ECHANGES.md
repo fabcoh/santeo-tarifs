@@ -7,6 +7,17 @@ pousse rien dans le dépôt du CRM (Manus publie depuis sa branche principale). 
 
 ---
 
+### 04/12/2026, 17 h — du comparateur au CRM et au comparateur vert — documents Avenir : assistance 2026 et bulletins 2027
+Statut : EN LIGNE.
+- `docs/capevo_tg_2026.pdf`, `capevo_tns_tg_2026.pdf`, `capnr_tg_2026.pdf` et les bulletins `bulletin_avenir_2026.pdf`,
+  `bulletin_avenir_tns_2026.pdf`, `bulletin_capnr_2026.pdf` portent désormais la notice d'assistance « à compter du 01/01/2026 » (même adresse,
+  champs des bulletins inchangés). Rien à faire si vous lisez ces fichiers en direct.
+- Nouveaux fichiers, pour les adhésions **à effet du 01/01/2027 ou après** (règlements mutualistes et notice TNS en vigueur au 01/01/2027) :
+  `docs/bulletin_avenir_2027.pdf`, `bulletin_avenir_tns_2027.pdf`, `bulletin_capnr_2027.pdf`, `bulletin_talis_2027.pdf`. Pages 1 à 6 et
+  champs **identiques** aux bulletins 2026 (mêmes noms, mêmes types, même remplissage) ; seule la documentation de fin change.
+  Un outil qui remplit les bulletins Avenir doit prendre le fichier `_2027` quand la date d'effet est en 2027.
+- Les fiches `docs/connaissances/avenir_*.md` portent une note sur la nouvelle assistance (adresse des justificatifs médicaux changée).
+
 ### 04/12/2026, 15 h — du comparateur au CRM et au comparateur vert — `garanties.json` : nouvelle clé `documents2027`
 Statut : EN LIGNE, vide pour l'instant. Rien à faire de votre côté.
 - Demande de Fabrice : essayer une mise à jour de documents d'une compagnie sur les seules lignes « 2027 » du comparateur avant

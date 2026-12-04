@@ -96,6 +96,8 @@ But : publier les nouveaux documents sans toucher à ce que voient les clients e
    `TAMPONS`, remplacer les noms de bulletins, puis vider `DOCS_2027` / `BULLETINS_2027`. En cas de souci :
    on garde 2026, rien n'a bougé pour les clients.
 (Exemple : le 04/12/2026, la mise à jour Cap Évolution a été faite directement sous les noms 2026, garanties inchangées.)
+(1er essai réel, 04/12/2026 : règlements Avenir en vigueur au 01/01/2027 → 4 bulletins `_2027` dans `BULLETINS_2027`, choisis
+aussi pour une date d'effet en 2027 ; l'assistance 2026, déjà en vigueur, a été remplacée directement dans les fichiers 2026.)
 
 ## 4. Faire tout d'un coup (dans cet ordre)
 

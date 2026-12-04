@@ -363,6 +363,13 @@ Renvois du tableau : FPU pris en charge pour chaque passage aux urgences non sui
 
 ## Assistance (Ressources Mutuelles Assistance)
 
+> **Mise à jour du 04/12/2026** : la notice d'assistance des documents est désormais celle **« à compter du 01/01/2026 »** (14 p., reçue
+> d'Avenir le 04/12/2026), à la place de celle du 01/01/2024. Mêmes services et mêmes plafonds, même numéro (09 69 36 88 20) ; les
+> documents médicaux vont à **justificatifs@vyv-es.fr** (et non plus medecinconseil@rmassistance.fr) ; « Conseils, écoute, orientation »
+> devient « Écoute et accompagnement personnalisés », « Conseil social » « Accompagnement social » ; l'immobilisation imprévue (+ 5 j) ou
+> prévue (+ 10 j) ouvre les mêmes aides que l'hospitalisation ; prestations à domicile du lundi au vendredi. Le détail ci-dessous vient de
+> l'ancienne notice : à relire contre la nouvelle avant d'affirmer un chiffre.
+
 **Niveaux** : Équilibre, Tranquillité, Sérénité. **Pas d'assistance en Accès** (TG p.2).
 
 - **Joindre l'assisteur, 24 h/24, 7 j/7** : **09 69 36 88 20** ; depuis l'étranger ou les DROM : **00 33 9 69 36 88 20** ; documents médicaux : medecinconseil@rmassistance.fr ; rappeler son **numéro d'adhérent**, nom, prénom, adresse ; être à jour de cotisation (TG p.13 et p.16).
