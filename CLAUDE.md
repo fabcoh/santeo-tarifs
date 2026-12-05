@@ -192,6 +192,10 @@ Reliée au CRM WhatsApp développé par « Manus » (serveur `https://whatsappcr
   défaut l'expéditeur des mails retenu (`santeo_exp`), sinon Fabrice ; `oriasAgent()` = « NOM Prénom - n° » dans le champ `orias` des 5
   bulletins Avenir (CAP NR : ses deux champs), de la Mutuelle Verte et de Révoluo. La valeur par défaut des PDF reste « COHEN Fabrice ».
   Le comparateur vert fait de même de son côté. Test : scratchpad `w/t_orias.js`.
+- **N° ORIAS imprimé corrigé dans les 5 bulletins Avenir** (Fabrice, 05/12/2026 : « corrige-le dans le PDF chez nous uniquement ») : la page 2
+  (bloc courtier) imprimait « N°ORIAS : 070001983 » (un 0 de trop) dans le modèle d'Avenir ; un glyphe retiré du contenu de la page →
+  « 07001983 » (pikepdf, champs et pages inchangés). Avenir n'est pas prévenu. Les noms de famille d'Antony et Sandra restent absents
+  (Fabrice, 05/12 : « laisse juste les prénoms »).
 - **LPS Hospi, documents d'Avenir (04/12/2026, bureau `fichiers/lps-hospi-2026/`)** : plaquette + IPID 2026 identiques octet pour octet à
   `lps_hospi_2026.pdf` (inchangé), garanties inchangées. Le bulletin d'Avenir (65 p.) portait l'assistance **2024** et le règlement R **2023** :
   `bulletin_lps_2026.pdf` (65 p., 101 champs) = nos pages 1-6 + plaquette + descriptif + exemples + assistance 2026 + statuts AG 2026 +
