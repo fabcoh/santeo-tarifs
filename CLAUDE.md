@@ -331,8 +331,10 @@ Reliée au CRM WhatsApp développé par « Manus » (serveur `https://whatsappcr
   années, les lignes Avenir 2026 portent « 2026 ». Âge 2027 = âge atteint en 2027. Identifiant de ligne **`Tableau.cle(r)`** = « K|fi »
   + « |2027 » (cases, étoile, tableau de garantie) ; les résumés / `lien.php` gardent « K|fi ». Page : cases **Tarifs ☐ 2026 ☐ 2027**
   sous la ligne du haut (`ANNEES`, par défaut l'année du 1er du mois suivant, jamais aucune). **2027 seul** : Avenir 2027 + APICIL et
-  APRIL demandés au 01/01/2027 (`apicilEffet`) ; MCCI, Mutuelle Verte, Révoluo masqués (pas de grille 2027). **Les deux** : APICIL /
-  APRIL restent en 2026. Restent en 2026 : le cumul, `interet.php`, les images `docs/tg/`. Test : scratchpad `w/t_2027.js`.
+  APRIL demandés au 01/01/2027 (`apicilEffet`) ; MCCI, Mutuelle Verte, Révoluo masqués (pas de grille 2027). **Les deux** (Fabrice, 08/12/2026 :
+  « si les 2 années sont cochées il faut afficher les tarifs et le commercial sélectionne la formule ») : APICIL / APRIL ont **aussi leurs
+  lignes 2027** (2ᵉ appel au 01/01/2027, `deux27` ; `moteur.js` étiquette alors leurs lignes 2026 « 2026 ») ; dès que l'effet est déjà en
+  2027 (décembre), un seul appel et des lignes 2027 seulement (`api27`). Test : scratchpad `w/t_deux27.js`. (Avant : APICIL / APRIL restaient en 2026.) Restent en 2026 : le cumul, `interet.php`, les images `docs/tg/`. Test : scratchpad `w/t_2027.js`.
   **Parenthèse « (tarif 2027 : x €) » partout tant qu'on est en 2026** (Fabrice, 25/11/2026 : « une petite parenthèse avec le tarif
   2027… systématiquement sur tous les documents, les mails envoyés » ; cases gardées, APICIL / APRIL compris) : `Moteur.calculer({…,
   prix2027:true})` avec [2026] seul pose `r.prix2027` sur chaque ligne qui a un tarif 2027 (Avenir par la grille, APICIL / APRIL par

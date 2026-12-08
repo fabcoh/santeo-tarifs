@@ -92,13 +92,17 @@ function calculer(e){
     return r;
   }
   let rows=[],warns=[];
+  // Deux années cochées (Fabrice, 08/12/2026 : « si les 2 années sont cochées il faut afficher les tarifs et le commercial sélectionne
+  // la formule ») : API SANTÉ et APRIL ont aussi leurs lignes 2027 quand l'appelant fournit e.apicil2027 / e.april2027.
+  const r27=lignes2027(e,true,true), k27={};
+  r27.forEach(r=>r.rows.forEach(x=>{ k27[x.key]=1; }));
   if(a26){
     const r=calculerUn(e);
     const G27=gammes2027(e.D);
-    r.rows.forEach(x=>{ if(G27.includes(x.key)){ x.an=2026; x.gamme+=" 2026"; x.chips=x.chips.concat([["info","Tarif 2026"]]); } });
+    r.rows.forEach(x=>{ if(G27.includes(x.key)||k27[x.key]){ x.an=2026; x.gamme+=" 2026"; x.chips=x.chips.concat([["info","Tarif 2026"]]); } });
     rows=rows.concat(r.rows); warns=warns.concat(r.warns);
   }
-  lignes2027(e,true,!a26).forEach(r=>{
+  r27.forEach(r=>{
     r.rows.forEach(x=>{ x.an=2027; x.gamme+=" 2027"; x.chips=x.chips.concat([["info","Tarif 2027"]]); });
     rows=rows.concat(r.rows); warns=warns.concat(r.warns.map(w=>"2027 — "+w));
   });
