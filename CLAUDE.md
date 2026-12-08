@@ -347,6 +347,11 @@ Reliée au CRM WhatsApp développé par « Manus » (serveur `https://whatsappcr
   le prend pour une ligne 2027 ou un effet à partir du 01/01/2027. Fenêtre d'adhésion MV : champs **Ville de naissance** (`avnais`) et **Pays de
   naissance** (`apnais`) dans `REQFIELDS` (alerte, pas de blocage) ; le `drawText` du débiteur ne se fait que si le PDF a `iban1` (2026).
   Fenêtre Universign : ligne « Signatures à placer » (2027 : p. 2 et p. 3 ; 2026 : p. 1, 3, 4). Test : scratchpad `w/t_mv27.js`, `w/t_mv26.js`.
+  **Même correction dans tous les bulletins** (Fabrice, 08/12/2026 : « corrige tout et applique aux autres ») : « COHEN Fabrice - 07001983 »
+  était **imprimé en dur** sous le champ `orias` du coupon des besoins (MV 2026 p. 4, cinq bulletins Avenir p. 5) — avec l'ORIAS de l'agent
+  (Antony, Sandra, Caroline) les deux se superposaient : texte retiré du contenu de la page. MV 2026 : valeur cachée « Y. Kojchen » remplacée.
+  `ANNEE EFFET ADHESION` vidée dans les 7 bulletins 2026 (valait 2026 : un outil qui ne la remplit pas imprimait 2026 pour un effet 2027).
+  Pages et champs inchangés (vérifié). Test : scratchpad `w/t_dates_ag.js` (agent Antony, effet 2027).
 - **Révoluo, RF50, RF100 fermés temporairement le 31/12/2026** (Fabrice, 04/12/2026 : « fermeture temporaire de Révoluo et RF50 et RF100
   au 31/12 », sans date de réouverture) : `FERMETURES` dans `src/moteur.js` (exporté avec `fermeture(key, e)`), jour de référence
   `e.aujourdHui` (« aaaa-mm-jj ») sinon la date du jour. Jusqu'au 30/12 : pastille rouge « ⚠ Fermeture temporaire le 31/12/2026 » ;
