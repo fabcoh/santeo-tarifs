@@ -352,6 +352,12 @@ Reliée au CRM WhatsApp développé par « Manus » (serveur `https://whatsappcr
   (Antony, Sandra, Caroline) les deux se superposaient : texte retiré du contenu de la page. MV 2026 : valeur cachée « Y. Kojchen » remplacée.
   `ANNEE EFFET ADHESION` vidée dans les 7 bulletins 2026 (valait 2026 : un outil qui ne la remplit pas imprimait 2026 pour un effet 2027).
   Pages et champs inchangés (vérifié). Test : scratchpad `w/t_dates_ag.js` (agent Antony, effet 2027).
+  **Tableaux de garantie 2027, un par formule** (Fabrice, 08/12/2026 : « contrôler les garanties et les limites et exclusions d'une année
+  sur l'autre… nouvelle présentation garantie par garantie ») : `docs/mv_tg_gci100|150|200|300|500_2027.pdf` (2 p. chacun) dans
+  `DOCS_2027.MV["Tableau de garantie"]` (indexé sur la formule ; IPID et notices restent ceux de 2026), `TAMPONS` page 0, x 262, y 767,2
+  (à droite du titre). Relecture complète 2026 → 2027, toutes les lignes et tous les renvois : **aucun montant ne change** ; lignes
+  réglementaires ajoutées (prothèses capillaires, location de fauteuil) ; la proratisation à l'adhésion / radiation n'est plus écrite ;
+  la « chambre particulière de base » ne vaut plus qu'en GCI 500. Détail : fiche `mutuelleverte_gci.md`, « Millésime 2027 ». Test : `w/t_tg27.js`.
 - **Révoluo, RF50, RF100 fermés temporairement le 31/12/2026** (Fabrice, 04/12/2026 : « fermeture temporaire de Révoluo et RF50 et RF100
   au 31/12 », sans date de réouverture) : `FERMETURES` dans `src/moteur.js` (exporté avec `fermeture(key, e)`), jour de référence
   `e.aujourdHui` (« aaaa-mm-jj ») sinon la date du jour. Jusqu'au 30/12 : pastille rouge « ⚠ Fermeture temporaire le 31/12/2026 » ;

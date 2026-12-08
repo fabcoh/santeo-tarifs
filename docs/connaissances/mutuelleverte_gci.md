@@ -190,6 +190,27 @@ Renvoi (3) de la notice : en contrat **collectif**, prise en charge immédiate �
 - **Impayés** (RM art. 30, BA p.8) : cotisation non payée 10 jours après l'échéance → mise en demeure ; **suspension 30 jours** après ; **résiliation possible 10 jours** plus tard. Garanties rétablies à midi le lendemain du paiement. Un contrat suspendu depuis plus de 10 jours au 31 décembre n'est pas reconduit. La suspension pour une fraction impayée vaut jusqu'à la fin de l'année.
 - Réclamation sur le montant des cotisations : prescription de 2 ans (RM art. 9, BA p.6).
 
+## Millésime 2027 (au 01/01/2027) — ce qui change
+
+Source : tableaux « GI_GCI10…50_01012027 » (un PDF par formule, 2 p., daté du 09/11/2026), `docs/mv_tg_gci100…500_2027.pdf`,
+relus ligne à ligne contre le tableau 2026 le 08/12/2026.
+
+- **Garanties : aucun montant ni pourcentage ne change**, sur les 5 formules (honoraires, pharmacie, matériel, optique y compris
+  les forfaits « pas d'utilisation depuis 12 / 24 mois », lentilles, chirurgie réfractive, dentaire, plafonds dentaires, aides
+  auditives, hospitalisation, chambre, accompagnant, accouchement, prévention, antitabac, cure, services).
+- **Lignes ajoutées (réglementaires, GCI 100 à 300)** : prothèses capillaires classes I et II et location courte durée de fauteuil
+  roulant à 100 % des frais réels (« 100 % Santé ») ; prothèses capillaires classes III et IV au taux du matériel médical
+  (100 / 150 / 200 / 300 %). GCI 500 (non responsable) : rien de nouveau.
+- **Proratisation** : 2026 précisait que les forfaits, le plafond dentaire et la limite de 12 consultations à dépassement étaient
+  « proratisés en cas d'adhésion ou de radiation en cours d'année » ; **2027 ne le dit plus**. À confirmer auprès de la Mutuelle Verte.
+- **Chambre particulière « de base »** (établissement à plusieurs niveaux de confort) : en 2026 pour toutes les formules ; en 2027
+  **seulement en GCI 500**.
+- Plafond du poste prévention inchangé : 30 / 60 / 90 / 120 / 150 € par 12 mois. Délais de stage et exclusions : pas dans ces
+  tableaux (notice et règlement 2027 non reçus) — on garde ceux de 2026.
+- **Tarifs 2027** : environ +7 % (GCI 100 à 300), +10 % (GCI 500), et **nouvelle carte des zones** (04, 05, 26, 84 → zone 3 ;
+  34 → zone 4 ; 11, 23, 87 → zone 2 ; 25, 70, 76, 88, 90 → zone 1). Bulletin 2027 : ville et pays de naissance obligatoires,
+  signature en page 2.
+
 ## Tableau des garanties
 
 Valeurs lues sur l'image des pages (TG p.1 et p.2), renvois en TG p.3. Les pourcentages incluent la part de l'AMO. « - » = rien de prévu. OPTAM = médecin adhérent aux pratiques tarifaires maîtrisées (OPTAM ou OPTAM-CO).
