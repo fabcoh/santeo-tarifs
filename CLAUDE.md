@@ -335,6 +335,18 @@ Reliée au CRM WhatsApp développé par « Manus » (serveur `https://whatsappcr
   (page et mail « Intérêt confirmé »). Aussi (Fabrice, « ok », 25/11/2026) : **PDF joint** (« (2027 : x €/m) » gris, plus petit, au-dessus du prix tamponné, `total27`),
   **calculette Cumul** et **comparatif** (`o.tarifs27`, `.cu-p27`, `CUMUL_T27`). **Résumés CRM** : `prix2027` prêt derrière
   `RESUMES_P27=true` depuis le 25/11/2026 (le CRM WhatsApp l’accepte ; affichage dans le résumé à venir chez lui). Tests : scratchpad `w/t_p27.js`, `w/t_cu27.js`.
+- **Mutuelle Verte 2027** (Fabrice, 08/12/2026 : zip « tarifs2027courtier » + bulletin « Adhesion mutuelle verte - capi finance 2027 ») :
+  grilles Z1–Z4 et Alsace-Moselle dans `tarifs_all.json → AN2027.MV` (« 85 et + » = clé 85, environ +7 % GCI 100–300, +10 % GCI 500) et
+  **nouvelle carte des zones** `AN2027.MVZ` (13 départements changent : 04 05 26 84 → 3, 34 → 4, 11 23 87 → 2, 25 70 76 88 90 → 1 ; `MVZ`
+  2026 inchangé). `moteur.js` : `gammes2027(D)` = Avenir + MV dès que `AN2027.MV` existe (lignes « M. VERTE 2027 », parenthèse `prix2027`).
+  **Garanties 2027 relues** (`GI_GCI10…50_01012027.pdf`) : identiques à 2026 sur tous les postes du comparateur. **Bulletin 2027**
+  `docs/bulletin_mv_2027.pdf` (20 p., 213 champs) : plus de page d'attestation CAPI ni de page SEPA (le mandat part à part, `sepa_MV_<nom>.pdf`),
+  champs `Ville de naissance` / `pays de naissance` (p. 1), signature en page 2 (`VILLE`, `JOUR/MOIS/ANNEE`). Corrigé dans le PDF : « CAP
+  EVOLUTION » sous « Garantie retenue » (p. 3) et ORIAS COHEN Fabrice imprimé en dur sous le champ `orias` (doublé) retirés, valeur cachée
+  `orias` « Y. Kojchen » remplacée, `ANNEE EFFET ADHESION` vidé (valait 2026), image de l'assistance réduite (CMJN gardé). `BULLETINS_2027`
+  le prend pour une ligne 2027 ou un effet à partir du 01/01/2027. Fenêtre d'adhésion MV : champs **Ville de naissance** (`avnais`) et **Pays de
+  naissance** (`apnais`) dans `REQFIELDS` (alerte, pas de blocage) ; le `drawText` du débiteur ne se fait que si le PDF a `iban1` (2026).
+  Fenêtre Universign : ligne « Signatures à placer » (2027 : p. 2 et p. 3 ; 2026 : p. 1, 3, 4). Test : scratchpad `w/t_mv27.js`, `w/t_mv26.js`.
 - **Révoluo, RF50, RF100 fermés temporairement le 31/12/2026** (Fabrice, 04/12/2026 : « fermeture temporaire de Révoluo et RF50 et RF100
   au 31/12 », sans date de réouverture) : `FERMETURES` dans `src/moteur.js` (exporté avec `fermeture(key, e)`), jour de référence
   `e.aujourdHui` (« aaaa-mm-jj ») sinon la date du jour. Jusqu'au 30/12 : pastille rouge « ⚠ Fermeture temporaire le 31/12/2026 » ;

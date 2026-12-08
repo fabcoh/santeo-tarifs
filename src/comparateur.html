@@ -891,8 +891,8 @@ function buildHead(){
 // Bascule : recopier dans DOCS, renommer les fichiers, vider ces deux tables.
 const DOCS_2027={
 };
-const BULLETINS_2027={};  // vide depuis le 04/12/2026 : règlements / notice TNS d'Avenir (02/04 et 18/09/2026) mis directement dans les
-  // bulletins 2026 de Cap Évolution, TNS, CAP NR et TALIS (Fabrice : « tu mets tout à jour maintenant ») ; reste prêt pour un prochain essai
+const BULLETINS_2027={"bulletin_mv_2026.pdf":"bulletin_mv_2027.pdf"};  // Mutuelle Verte : bulletin 2027 (Fabrice, 08/12/2026 : sans la page
+  // d'attestation ni la page SEPA, ville et pays de naissance, signature en page 2). Avenir : règlements 2027 déjà dans les bulletins 2026.
 // Année de l'adhésion générée (posée par fillAdh : ligne 2027 ou date d'effet à partir du 01/01/2027) ; fichierAn(nom ou adresse) rend le fichier 2027 s'il existe.
 let ADH_AN=2026;
 function fichierAn(u){ if(ADH_AN!==2027) return u; const n=String(u).split("/").pop(), n27=BULLETINS_2027[n]; return n27?String(u).slice(0,-n.length)+n27:u; }
@@ -1283,7 +1283,8 @@ function wireDocDrop(pfx,LAB,fin){
 
 // ---- Contrôles avant génération : champs obligatoires, e-mail, coupon des besoins ----
 const REQFIELDS=[["anom","Nom"],["apre","Prénom"],["addn","Date de naissance"],["aadr","Adresse"],
-  ["acp","Code postal"],["avil","Ville"],["ass","N° de Sécurité sociale"],["aorg","Organisme d\u2019affiliation"],["atel","Téléphone"],["amail","E-mail"]];
+  ["acp","Code postal"],["avil","Ville"],["ass","N° de Sécurité sociale"],["aorg","Organisme d\u2019affiliation"],["atel","Téléphone"],["amail","E-mail"],
+  ["avnais","Ville de naissance"],["apnais","Pays de naissance"]];   // ces deux champs n'existent que pour la Mutuelle Verte (bulletin 2027)
 const COUPONFIELDS=["brmb","bnd","bno","bnh","bnhon","bcss","baide","bpol","bbes","aanc","amot"];
 var COUPONINIT=null;
 var ADHKEY=null;   // gamme de l'adhésion ouverte
@@ -1382,6 +1383,11 @@ function signPopup(files,g,r){
     +files.map((f,i)=>'<span class="dragf" draggable="true" data-i="'+i+'" title="Cliquer pour télécharger (le navigateur interdit de déposer un fichier directement dans un autre site)" style="display:inline-flex;align-items:center;gap:6px;border:1px solid var(--accent);border-radius:8px;padding:4px 10px;background:var(--soft);cursor:pointer;user-select:none">'
       +'<span style="font-size:15px">📄</span><b style="font-weight:600">'+esc(f.name)+'</b><span style="color:var(--muted);font-size:11px">⇣</span></span>').join("")
     +'</div>'
+    // Où signer (Fabrice, 08/12/2026 : bulletin Mutuelle Verte 2027 sans la page d'attestation, « il faudra signer la seconde page »)
+    +(r&&r.key==="MV"?'<div style="font-size:12px;margin:0 0 6px;padding:5px 9px;border-left:3px solid var(--accent);background:var(--ground)"><b>Signatures à placer :</b> '
+      +(ADH_AN===2027?'bulletin <b>page 2</b> (« Fait à… le… », précédée de « Lu et approuvé ») et <b>page 3</b> (coupon des besoins)'
+                     :'bulletin <b>page 1</b> (attestation), <b>page 3</b> et <b>page 4</b> (coupon des besoins)')
+      +' ; mandat SEPA : son cadre « Signature ».</div>':'')
     +'<iframe src="'+UNIVERSIGN_URL+'" title="Universign" style="width:100%;flex:1;min-height:420px;border:1px solid var(--line);border-radius:8px;background:#fff" allow="clipboard-read; clipboard-write"></iframe>';
   const ov=overlay(html,1200);
   try{ov.querySelector("#tgbox").style.cssText+=";height:94vh;display:flex;flex-direction:column;overflow:hidden;padding:10px 14px";}catch(e){}
@@ -1523,6 +1529,7 @@ function showAdh(r){
   '<form autocomplete="off" onsubmit="return false" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:4px 12px">'+
   '<div><label style="font-size:10px;text-transform:uppercase;color:var(--muted)">Civilité</label><select id="aciv" style="width:100%;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--ground);color:var(--ink)"><option'+(P.civ!=="Mme"?" selected":"")+'>M.</option><option'+(P.civ==="Mme"?" selected":"")+'>Mme</option></select></div>'+
   F1("anom","Nom","",P.nom)+F1("apre","Prénom","",P.prenom)+F1("annais","Nom de naissance")+
+  (r.key==="MV"?F1("avnais","Ville de naissance","",P.villeNaissance||"")+F1("apnais","Pays de naissance","ex. FRANCE",P.paysNaissance||""):"")+   // bulletin MV 2027 (Fabrice, 08/12/2026 : champs obligatoires)
   F1("addn","Date de naissance","jj/mm/"+ ((/^(19|20)\d\d$/.test(nA))?nA:""),P.ddn||"")+F1("ass","N° Sécurité sociale","",P.secu)+F1("aorg","N° organisme d'affiliation","",P.org)+
   F1("aadr","Adresse","",P.adresse)+F1("acp","Code postal","",P.cp5||(document.getElementById("cp").value.length>=4?document.getElementById("cp").value:""))+F1("avil","Ville","",P.ville)+
   F1("amail","Email","",P.email)+F1("atel","Tél. mobile","",P.tel)+
@@ -1672,6 +1679,7 @@ async function fillAdhMV(r,st,g){
   T("07 nom adhérent",g("anom").toUpperCase());T("08 prénom adhérent",g("apre"));
   const dn=D3(g("addn")); if(dn){T("09 jour adh",dn[0]);T("10 mois adh",dn[1]);T("11 année adh",dn[2]);}
   T("12 nom né adhérent",g("annais").toUpperCase());
+  T("Ville de naissance",g("avnais").toUpperCase());T("pays de naissance",g("apnais").toUpperCase());   // bulletin 2027 seulement
   T("13 adresse adhérent",g("aadr"));T("14 code postal adh",g("acp"));T("15 localité adhérent",g("avil"));T("16 pays adhérent","FRANCE");
   T("18 mobile adh",g("atel"));T("19 mail adhérent",g("amail"));
   SPLIT(["20 secu adh","21 secu adh","22 secu adh","23 secu adh","24 secu adh","25 secu adh","26 secu adh"],[1,2,2,2,3,3,2],g("ass"));
@@ -1736,7 +1744,8 @@ async function fillAdhMV(r,st,g){
   T("VILLE",g("avil"));
   const ds=D3(sig); if(ds){T("JOUR",ds[0]);T("MOIS",ds[1]);T("ANNEE",ds[2]);}
   // Mandat SEPA : le cadre « Nom, prénom, adresse du débiteur » n'a pas de champ — on l'écrit
-  try{
+  // (bulletin 2026 seulement : celui de 2027 n'a plus de page SEPA, le mandat part à part, sepa_MV_<nom>.pdf)
+  if(form.getFields().some(f=>f.getName()==="iban1")) try{
     const pg=pdf.getPages()[4];
     const fnt=await pdf.embedFont(PDFLib.StandardFonts.Helvetica);
     const lines=[(g("aciv")+" "+g("anom").toUpperCase()+" "+g("apre")).trim(),g("aadr"),(g("acp")+" "+g("avil")).trim()];

@@ -53,7 +53,7 @@ function deptOf(s){
 
 // Tarifs 2027 (Fabrice, 25/11/2026 : case « Tarifs ☐ 2026 ☐ 2027 », « on peut cocher les 2 années pour avoir les 2 tarifs ») :
 // e.annees = [2026] par défaut (rien ne change pour un appelant qui l'ignore), [2027] ou [2026, 2027].
-// Seul Avenir a une grille 2027 (D.AN2027 : CAPEVO, CAPNR, TALIS, LPSH, AVZ). En 2027 seul, les autres gammes ne
+// Avenir et la Mutuelle Verte ont une grille 2027 (D.AN2027 : CAPEVO, CAPNR, TALIS, LPSH, AVZ ; MV, MVZ). En 2027 seul, les autres gammes ne
 // sont pas affichées (Fabrice : « tu ne les affiches pas ») ; API SANTÉ et APRIL, si l'appelant les a tarifés à un effet
 // en 2027 (e.apicil2027 / e.april2027, même forme que apicil / april), le sont. Âges : âge atteint en 2027
 // (e.age2027 / e.cnjAge2027, sinon âge + 1). Lignes 2027 : an = 2027, gamme + « 2027 », pastille « Tarif 2027 ».
@@ -62,13 +62,16 @@ function deptOf(s){
 // (Avenir par la grille, API SANTÉ / APRIL si e.apicil2027 / e.april2027 sont fournis) porte r.prix2027 (nombre). Les lignes
 // et le tri ne changent pas.
 const AVENIR=["CAPEVO","CAPNR","TALIS","LPSH"];
+// Gammes à grille 2027 : Avenir, et la Mutuelle Verte dès que D.AN2027.MV existe (grille 2027 reçue le 08/12/2026, avec sa
+// propre carte des zones D.AN2027.MVZ, qui remplace D.MVZ pour les lignes 2027 seulement).
+function gammes2027(D){ return AVENIR.concat(D&&D.AN2027&&D.AN2027.MV?["MV"]:[]); }
 function lignes2027(e,avenir,api){
   const sel=e.sel||{}, coche=Object.values(sel).some(v=>v), on=k=>coche?!!sel[k]:true;
   const age27=e.age2027!=null?e.age2027:(e.age!=null?e.age+1:null);
   const cnj27=e.cnjAge2027!=null?e.cnjAge2027:(e.cnjAge!=null?e.cnjAge+1:null);
-  const out=[];
-  const s27={}; AVENIR.forEach(k=>{ s27[k]=k==="TALIS"?!!sel.TALIS:on(k); });
-  if(avenir&&AVENIR.some(k=>s27[k]))
+  const out=[], G27=gammes2027(e.D);
+  const s27={}; G27.forEach(k=>{ s27[k]=k==="TALIS"?!!sel.TALIS:on(k); });
+  if(avenir&&G27.some(k=>s27[k]))
     out.push(calculerUn(Object.assign({},e,{D:Object.assign({},e.D,e.D.AN2027),sel:s27,age:age27,cnjAge:cnj27,apicil:{},april:{etat:"vide"}})));
   if(api&&(e.apicil2027||e.april2027)){
     const sA={APICIL:on("APICIL"),APRIL:!!sel.APRIL};
@@ -91,7 +94,8 @@ function calculer(e){
   let rows=[],warns=[];
   if(a26){
     const r=calculerUn(e);
-    r.rows.forEach(x=>{ if(AVENIR.includes(x.key)){ x.an=2026; x.gamme+=" 2026"; x.chips=x.chips.concat([["info","Tarif 2026"]]); } });
+    const G27=gammes2027(e.D);
+    r.rows.forEach(x=>{ if(G27.includes(x.key)){ x.an=2026; x.gamme+=" 2026"; x.chips=x.chips.concat([["info","Tarif 2026"]]); } });
     rows=rows.concat(r.rows); warns=warns.concat(r.warns);
   }
   lignes2027(e,true,!a26).forEach(r=>{
