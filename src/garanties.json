@@ -1,5 +1,5 @@
 {
- "genere": "/tmp/tmp6a0o8w3j.js",
+ "genere": "/tmp/tmpy3swcf_2.js",
  "source": "src/comparateur.html — objets F, EX, COMP, TGNOTE",
  "avertissement": "Synthese des tableaux de garantie. Seuls les documents contractuels (TG, notice, IPID) font foi.",
  "compagnies": {
@@ -2137,7 +2137,17 @@
    "Notice": "https://fabcoh.github.io/santeo-tarifs/docs/talis_notice_2026.pdf"
   }
  },
- "documents2027": {},
+ "documents2027": {
+  "MV": {
+   "Tableau de garantie": [
+    "https://fabcoh.github.io/santeo-tarifs/docs/mv_tg_gci100_2027.pdf",
+    "https://fabcoh.github.io/santeo-tarifs/docs/mv_tg_gci150_2027.pdf",
+    "https://fabcoh.github.io/santeo-tarifs/docs/mv_tg_gci200_2027.pdf",
+    "https://fabcoh.github.io/santeo-tarifs/docs/mv_tg_gci300_2027.pdf",
+    "https://fabcoh.github.io/santeo-tarifs/docs/mv_tg_gci500_2027.pdf"
+   ]
+  }
+ },
  "april": {
   "avertissement": "Produits APRIL : une entree par code produit APRIL (celui du relais april.php). Tableaux par niveau : indice 0 = niveau 1. fi = rang x 100 + niveau est l'identifiant de la ligne APRIL dans le comparateur.",
   "gammes": {
