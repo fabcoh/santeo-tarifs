@@ -1,5 +1,5 @@
 {
- "genere": "/tmp/tmp6a0o8w3j.js",
+ "genere": "/tmp/tmpi4g7dpa8.js",
  "source": "src/comparateur.html — objets F, EX, COMP, TGNOTE",
  "avertissement": "Synthese des tableaux de garantie. Seuls les documents contractuels (TG, notice, IPID) font foi.",
  "compagnies": {
@@ -1085,6 +1085,12 @@
  },
  "extras": {
   "MCCINOVA": {
+   "paro": [
+    "—",
+    "—",
+    "—",
+    "—"
+   ],
    "dentS": [
     "—",
     "100 %",
@@ -1147,6 +1153,12 @@
    ]
   },
   "FLEXIA": {
+   "paro": [
+    "—",
+    "—",
+    "150 €/an",
+    "250 €/an"
+   ],
    "dentS": [
     "100 %",
     "150 %",
@@ -1209,6 +1221,12 @@
    ]
   },
   "SOLENCIA": {
+   "paro": [
+    "—",
+    "150 €/an",
+    "200 €/an",
+    "300 €/an"
+   ],
    "dentS": [
     "160 %",
     "200 %",
@@ -1271,6 +1289,12 @@
    ]
   },
   "CAPEVO": {
+   "paro": [
+    "—",
+    "n.c.",
+    "n.c.",
+    "n.c."
+   ],
    "dentS": [
     "100 %",
     "130 %",
@@ -1333,6 +1357,15 @@
    ]
   },
   "CAPNR": {
+   "paro": [
+    "—",
+    "30 €/an",
+    "40 €/an",
+    "50 €/an",
+    "75 €/an",
+    "100 €/an",
+    "150 €/an"
+   ],
    "dentS": [
     "100 %",
     "100 %",
@@ -1425,6 +1458,16 @@
    ]
   },
   "REV": {
+   "paro": [
+    "—",
+    "40 €/an",
+    "60 €/an",
+    "80 €/an",
+    "100 €/an",
+    "150 €/an",
+    "200 €/an",
+    "250 €/an"
+   ],
    "dentS": [
     "100 %",
     "100 %",
@@ -1527,6 +1570,15 @@
    ]
   },
   "RF50": {
+   "paro": [
+    "40 €/an",
+    "60 €/an",
+    "80 €/an",
+    "100 €/an",
+    "150 €/an",
+    "200 €/an",
+    "250 €/an"
+   ],
    "dentS": [
     "100 %",
     "125 %",
@@ -1619,6 +1671,13 @@
    ]
   },
   "RF100": {
+   "paro": [
+    "40 €/an",
+    "60 €/an",
+    "80 €/an",
+    "100 €/an",
+    "150 €/an"
+   ],
    "dentS": [
     "100 %",
     "125 %",
@@ -1691,6 +1750,13 @@
    ]
   },
   "MV": {
+   "paro": [
+    "—",
+    "300 €/an",
+    "350 €/an",
+    "400 €/an",
+    "500 €/an"
+   ],
    "dentS": [
     "100 %",
     "100 %",
@@ -1770,6 +1836,9 @@
    ]
   },
   "LPSH": {
+   "paro": [
+    "—"
+   ],
    "dentS": [
     "—"
    ],
@@ -1802,6 +1871,19 @@
    ]
   },
   "APICIL": {
+   "paro": [
+    "—",
+    "—",
+    "100 €/an",
+    "150 €/an",
+    "200 €/an",
+    "350 €/an",
+    "100 €/an",
+    "150 €/an",
+    "200 €/an",
+    "200 €/an",
+    "350 €/an"
+   ],
    "dentS": [
     "100 %",
     "100 %",
@@ -1934,6 +2016,10 @@
    ]
   },
   "TALIS": {
+   "paro": [
+    "200 €/acte",
+    "300 €/acte"
+   ],
    "dentS": [
     "n.c.",
     "n.c."
@@ -2137,7 +2223,17 @@
    "Notice": "https://fabcoh.github.io/santeo-tarifs/docs/talis_notice_2026.pdf"
   }
  },
- "documents2027": {},
+ "documents2027": {
+  "MV": {
+   "Tableau de garantie": [
+    "https://fabcoh.github.io/santeo-tarifs/docs/mv_tg_gci100_2027.pdf",
+    "https://fabcoh.github.io/santeo-tarifs/docs/mv_tg_gci150_2027.pdf",
+    "https://fabcoh.github.io/santeo-tarifs/docs/mv_tg_gci200_2027.pdf",
+    "https://fabcoh.github.io/santeo-tarifs/docs/mv_tg_gci300_2027.pdf",
+    "https://fabcoh.github.io/santeo-tarifs/docs/mv_tg_gci500_2027.pdf"
+   ]
+  }
+ },
  "april": {
   "avertissement": "Produits APRIL : une entree par code produit APRIL (celui du relais april.php). Tableaux par niveau : indice 0 = niveau 1. fi = rang x 100 + niveau est l'identifiant de la ligne APRIL dans le comparateur.",
   "gammes": {
@@ -3437,6 +3533,14 @@
   },
   "extras": {
    "SanteMix": {
+    "paro": [
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—"
+    ],
     "dentS": [
      "100 %",
      "125 %",
@@ -3527,6 +3631,14 @@
     ]
    },
    "FlexiSante": {
+    "paro": [
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—"
+    ],
     "dentS": [
      "100 %",
      "125 %",
@@ -3617,6 +3729,14 @@
     ]
    },
    "OnlySante": {
+    "paro": [
+     "—",
+     "50 €/an",
+     "100 €/an",
+     "150 €/an",
+     "200 €/an",
+     "200 €/an"
+    ],
     "dentS": [
      "100 %",
      "125 %",
@@ -3707,6 +3827,14 @@
     ]
    },
    "SanteTranquil": {
+    "paro": [
+     "—",
+     "50 €/an",
+     "100 €/an",
+     "150 €/an",
+     "200 €/an",
+     "250 €/an"
+    ],
     "dentS": [
      "100 %",
      "125 %",
@@ -3797,6 +3925,14 @@
     ]
    },
    "SanteZen": {
+    "paro": [
+     "—",
+     "—",
+     "—",
+     "—",
+     "—",
+     "—"
+    ],
     "dentS": [
      "100 %",
      "125 %",
@@ -3887,6 +4023,13 @@
     ]
    },
    "SantePeps": {
+    "paro": [
+     "—",
+     "—",
+     "—",
+     "—",
+     "—"
+    ],
     "dentS": [
      "100 %",
      "125 %",
@@ -3966,6 +4109,15 @@
     ]
    },
    "SanteOptimale": {
+    "paro": [
+     "—",
+     "50 €/an",
+     "100 €/an",
+     "150 €/an",
+     "200 €/an",
+     "250 €/an",
+     "300 €/an"
+    ],
     "dentS": [
      "100 %",
      "125 %",
@@ -4067,6 +4219,14 @@
     ]
    },
    "SanteVita": {
+    "paro": [
+     "—",
+     "50 €/an",
+     "100 €/an",
+     "150 €/an",
+     "200 €/an",
+     "250 €/an"
+    ],
     "dentS": [
      "100 %",
      "125 %",
@@ -4157,6 +4317,14 @@
     ]
    },
    "SantePro": {
+    "paro": [
+     "400 €/an",
+     "600 €/an",
+     "900 €/an",
+     "1 100 €/an",
+     "1 400 €/an",
+     "1 650 €/an"
+    ],
     "dentS": [
      "100 %",
      "150 %",
@@ -4247,6 +4415,13 @@
     ]
    },
    "SanteProStart": {
+    "paro": [
+     "100 €/an",
+     "150 €/an",
+     "200 €/an",
+     "250 €/an",
+     "275 €/an"
+    ],
     "dentS": [
      "100 %",
      "150 %",
@@ -4326,6 +4501,13 @@
     ]
    },
    "SanteGan": {
+    "paro": [
+     "200 €/an",
+     "280 €/an",
+     "450 €/an",
+     "620 €/an",
+     "900 €/an"
+    ],
     "dentS": [
      "100 %",
      "100 %",
@@ -4405,6 +4587,13 @@
     ]
    },
    "SanteCPS": {
+    "paro": [
+     "—",
+     "—",
+     "—",
+     "—",
+     "—"
+    ],
     "dentS": [
      "100 %",
      "125 %",
