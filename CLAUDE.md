@@ -44,7 +44,7 @@ Reliée au CRM WhatsApp développé par « Manus » (serveur `https://whatsappcr
   prothèses fixes), SOLENCIA (paro, prothèses), CAP NR (forfait prévention), APRIL (= `imp`, forfait « prothèses, implantologie, parodontologie »
   du socle, produits `APRIL_PARO_DANS_IMP`). TALIS 200 / 300 €/acte (2 actes par an), APICIL forfait annuel propre. « — » : MCCINOVA, LPS, Cap
   Évolution Accès, APRIL Zen / Mix / Flexi / Peps / Cap Santé + (paro seulement dans un renfort ou un pack). **Cap Évolution Équilibre à Sérénité :
-  « n.c. »** (aucune ligne au tableau, l'IPID la range dans le bien-être). Simply, Pro Privilège, Protect, Cap Sérénité : « n.c. ».
+  120 / 160 / 200 €/an (forfait bien-être)** (Fabrice, 08/12/2026 : « elle figure sur l'IPID » ; aucune ligne au tableau). Simply, Pro Privilège, Protect, Cap Sérénité : « n.c. ».
 - **Le comparateur vert (`comparateur2.santeo.net`, conversation « Comparateur Santeo ») lit en direct** (17/11/2026) sur
   fabcoh.github.io/santeo-tarifs : `src/moteur.js` (`Moteur.calculer`, `Moteur.departement`, `Moteur.zones`), `src/tarifs_all.json`,
   `src/garanties.json` (`gammes`, `extras`, `documents`) et les PDF de `docs/`. **Garder ces noms ou le prévenir avant d'y toucher.**
