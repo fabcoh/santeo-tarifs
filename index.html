@@ -686,7 +686,7 @@ body:has(#cubox) #sendbar{display:none!important}
     <div><b>*</b> Âge atteint dans l’année (année en cours − année de naissance).</div>
     <div><b>**</b> Les enfants peuvent rester bénéficiaires jusqu’à 28 ans, sous conditions : étudiants, apprentis, ou revenus inférieurs ou égaux au SMIC.</div>
   </div>
-  <div id="buildstamp" data-build="2026-12-08T21:57:34Z" style="text-align:right;font-size:10px;color:var(--muted);margin-top:14px">version 2026-12-08T21:57:34Z</div>
+  <div id="buildstamp" data-build="2026-12-08T22:02:38Z" style="text-align:right;font-size:10px;color:var(--muted);margin-top:14px">version 2026-12-08T22:02:38Z</div>
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -788,13 +788,17 @@ function calculer(e){
     return r;
   }
   let rows=[],warns=[];
+  // Deux années cochées (Fabrice, 08/12/2026 : « si les 2 années sont cochées il faut afficher les tarifs et le commercial sélectionne
+  // la formule ») : API SANTÉ et APRIL ont aussi leurs lignes 2027 quand l'appelant fournit e.apicil2027 / e.april2027.
+  const r27=lignes2027(e,true,true), k27={};
+  r27.forEach(r=>r.rows.forEach(x=>{ k27[x.key]=1; }));
   if(a26){
     const r=calculerUn(e);
     const G27=gammes2027(e.D);
-    r.rows.forEach(x=>{ if(G27.includes(x.key)){ x.an=2026; x.gamme+=" 2026"; x.chips=x.chips.concat([["info","Tarif 2026"]]); } });
+    r.rows.forEach(x=>{ if(G27.includes(x.key)||k27[x.key]){ x.an=2026; x.gamme+=" 2026"; x.chips=x.chips.concat([["info","Tarif 2026"]]); } });
     rows=rows.concat(r.rows); warns=warns.concat(r.warns);
   }
-  lignes2027(e,true,!a26).forEach(r=>{
+  r27.forEach(r=>{
     r.rows.forEach(x=>{ x.an=2027; x.gamme+=" 2027"; x.chips=x.chips.concat([["info","Tarif 2027"]]); });
     rows=rows.concat(r.rows); warns=warns.concat(r.warns.map(w=>"2027 — "+w));
   });
@@ -4506,14 +4510,16 @@ function calc(){
   }
   // Parenthèse 2027 : « 2026 » seul coché et effet encore en 2026 → second appel au 01/01/2027.
   const avec27=ANNEES.has(2026)&&!ANNEES.has(2027)&&apicilEffet()<"2027-01-01";
+  // Deux années cochées : même second appel, qui donne les lignes 2027 d'API SANTÉ et d'APRIL (Fabrice, 08/12/2026).
+  const deux27=ANNEES.has(2026)&&ANNEES.has(2027)&&apicilEffet()<"2027-01-01", ap27=avec27||deux27;
   let apicil27=null, april27=null;
-  if(avec27&&apicil.profil){
+  if(ap27&&apicil.profil){
     const p27=Object.assign({},apicil.profil,{dateEffetContrat:"2027-01-01"}), c27=JSON.stringify(p27);
     if(APICIL27.cle!==c27) apicil27Demande(p27,c27);
     if(APICIL27.etat==="ok") apicil27={profil:p27,etat:"ok",tarifs:APICIL27.tarifs};
   }
   // APRIL : seulement si la case APRIL est cochée — son quota ne doit pas servir à chaque saisie.
-  if(avec27&&sel.APRIL&&age!=null){
+  if(ap27&&sel.APRIL&&age!=null){
     const pa=aprilProfil(age,cnjAge,hasCnj,kids,reg,cpSaisi,dept);
     if(pa){ const p27=Object.assign({},pa,{effet:"2027-01-01"}), c27=JSON.stringify(p27);
       if(APRIL27.cle!==c27) april27Demande(p27,c27);
@@ -4526,11 +4532,14 @@ function calc(){
     else { APRIL_ST={cle:"",etat:"erreur",res:null,message:!APRIL_SEL.filter(c=>!APRIL_FERMES[c]).length?"aucun produit ouvert parmi ceux cochés (bouton ☰ du panneau ⚖)":"département ou code postal requis"}; aprilRendu(); }
   } else if(APRIL_ST.etat!=="vide"){ APRIL_ST={cle:"",etat:"vide",res:null,message:""}; aprilRendu(); }
   const an=[...ANNEES], s27=seul2027(), apr=aprilPourMoteur();
+  // API SANTÉ / APRIL déjà demandés à un effet en 2027 (2027 seul, ou les deux années à partir de décembre : effet au 01/01/2027) :
+  // leurs lignes sont des lignes 2027, jamais présentées comme 2026.
+  const api27=s27||(ANNEES.has(2026)&&ANNEES.has(2027)&&apicilEffet()>="2027-01-01");
   const age27=Moteur.parseAge(document.getElementById("naiss").value,2027), cnj27=Moteur.parseAge(document.getElementById("cnj").value,2027);
   if(ANNEES.has(2027)) document.getElementById("ageinfo").textContent=age==null?"":"Âge retenu : "+age+" ans"+(age27!=null&&age27!==age?" (2027 : "+age27+")":"");
   const {rows,warns}=Moteur.calculer({D,F,sel,age,cnjAge,hasCnj,kids,reg,dept,annees:an,age2027:age27,cnjAge2027:cnj27,
-                                      zone:dept?ZMAP[dept]:null,apicil:s27?{}:apicil,april:s27?{etat:"vide"}:apr,
-                                      apicil2027:s27?apicil:apicil27,april2027:s27?apr:april27,prix2027:avec27});
+                                      zone:dept?ZMAP[dept]:null,apicil:api27?{}:apicil,april:api27?{etat:"vide"}:apr,
+                                      apicil2027:api27?apicil:apicil27,april2027:api27?apr:april27,prix2027:avec27});
   render(rows,warns);
   try{ modelesSum(); }catch(e){}
   if(CUMUL&&CUMUL.maj) CUMUL.maj();          // fenêtre du cumul ouverte : ses tarifs suivent (retour d'API SANTÉ)            // libellé du bouton « Modèles » : le modèle qui correspond à la sélection
