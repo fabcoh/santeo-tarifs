@@ -2988,6 +2988,9 @@ function apicilEffet(){                        // 1er du mois suivant, toujours 
 // Années de tarif (Fabrice, 25/11/2026 : « case à cocher tarifs 2026 / 2027… on peut cocher les 2 années »).
 // Par défaut l'année en cours au 1er du mois suivant ; non retenu d'une ouverture à l'autre.
 const ANNEES=new Set([new Date(new Date().getFullYear(),new Date().getMonth()+1,1).getFullYear()>=2027?2027:2026]);
+// Case « 2026 » retirée à partir du 15/01/2027 (Fabrice, 09/12/2026 : « tu retires 2026 mi-janvier 2027 ») : 2027 seul.
+const SANS2026=(()=>{ const d=new Date(); return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()>=20270115; })();
+if(SANS2026){ ANNEES.clear(); ANNEES.add(2027); }
 function seul2027(){ return ANNEES.has(2027)&&!ANNEES.has(2026); }
 function apicilProfil(age,cnjAge,hasCnj,kids,reg,cpBrut,dept){
   const r=APICIL_REG[reg]||APICIL_REG.SAL;
@@ -5374,10 +5377,11 @@ if(__PRIV__){
   el.addEventListener("input",calc); el.addEventListener("change",calc);
 });
 function anInfo(){
+  if(SANS2026){ const c=document.getElementById("an2026"); if(c&&c.parentNode) c.parentNode.style.display="none"; }
   document.getElementById("an2026").checked=ANNEES.has(2026); document.getElementById("an2027").checked=ANNEES.has(2027);
   document.getElementById("aninfo").textContent=!ANNEES.has(2027)?"":seul2027()
-    ?"2027 : Avenir Mutuelle, APICIL et APRIL (tarifs au 01/01/2027) ; les autres compagnies n'ont pas encore de grille 2027."
-    :"2027 : Avenir Mutuelle seule ; APICIL et APRIL restent en 2026 (décochez 2026 pour leur tarif 2027).";
+    ?"2027 : Avenir Mutuelle, Mutuelle Verte, APICIL et APRIL au 01/01/2027 ; MCCI garde son tarif 2026 tant que sa grille 2027 n'est pas reçue."
+    :"2027 : Avenir Mutuelle, Mutuelle Verte, APICIL et APRIL ont aussi leurs lignes 2027 ; le commercial choisit.";
 }
 [2026,2027].forEach(a=>document.getElementById("an"+a).addEventListener("change",ev=>{
   if(ev.target.checked) ANNEES.add(a); else if(ANNEES.size>1) ANNEES.delete(a);

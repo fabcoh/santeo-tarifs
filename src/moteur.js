@@ -65,7 +65,7 @@ const AVENIR=["CAPEVO","CAPNR","TALIS","LPSH"];
 // Gammes à grille 2027 : Avenir, et la Mutuelle Verte dès que D.AN2027.MV existe (grille 2027 reçue le 08/12/2026, avec sa
 // propre carte des zones D.AN2027.MVZ, qui remplace D.MVZ pour les lignes 2027 seulement).
 function gammes2027(D){ return AVENIR.concat(D&&D.AN2027&&D.AN2027.MV?["MV"]:[]); }
-function lignes2027(e,avenir,api){
+function lignes2027(e,avenir,api,relais26){
   const sel=e.sel||{}, coche=Object.values(sel).some(v=>v), on=k=>coche?!!sel[k]:true;
   const age27=e.age2027!=null?e.age2027:(e.age!=null?e.age+1:null);
   const cnj27=e.cnjAge2027!=null?e.cnjAge2027:(e.cnjAge!=null?e.cnjAge+1:null);
@@ -76,6 +76,18 @@ function lignes2027(e,avenir,api){
   if(api&&(e.apicil2027||e.april2027)){
     const sA={APICIL:on("APICIL"),APRIL:!!sel.APRIL};
     if(sA.APICIL||sA.APRIL) out.push(calculerUn(Object.assign({},e,{sel:sA,age:age27,cnjAge:cnj27,apicil:e.apicil2027||{},april:e.april2027||{etat:"vide"}})));
+  }
+  // Gammes sans grille 2027 (Fabrice, 09/12/2026 : « pour le moment utilise les infos 2026 pour les tarifs 2027 ») : en 2027 seul,
+  // elles gardent leur grille 2026 (âge atteint en 2027), pastille « Grille 2027 non reçue ». Pas les gammes fermées avant 2027.
+  if(relais26){
+    const sR={}; Object.keys(e.F||{}).forEach(k=>{
+      const f=FERMETURES[k]; if(G27.includes(k)||k==="APICIL"||k==="APRIL"||k==="TALIS"||(f&&f.date<="2027-01-01")) return;
+      if(on(k)) sR[k]=true; });
+    if(Object.keys(sR).length){
+      const r=calculerUn(Object.assign({},e,{sel:sR,age:age27,cnjAge:cnj27,apicil:{},april:{etat:"vide"}}));
+      r.rows.forEach(x=>{ x.relais26=true; x.chips=x.chips.concat([["alerte","Grille 2027 non reçue : tarif 2026"]]); });
+      out.push(r);
+    }
   }
   return out;
 }
@@ -94,7 +106,7 @@ function calculer(e){
   let rows=[],warns=[];
   // Deux années cochées (Fabrice, 08/12/2026 : « si les 2 années sont cochées il faut afficher les tarifs et le commercial sélectionne
   // la formule ») : API SANTÉ et APRIL ont aussi leurs lignes 2027 quand l'appelant fournit e.apicil2027 / e.april2027.
-  const r27=lignes2027(e,true,true), k27={};
+  const r27=lignes2027(e,true,true,!a26), k27={};
   r27.forEach(r=>r.rows.forEach(x=>{ k27[x.key]=1; }));
   if(a26){
     const r=calculerUn(e);
@@ -103,7 +115,7 @@ function calculer(e){
     rows=rows.concat(r.rows); warns=warns.concat(r.warns);
   }
   r27.forEach(r=>{
-    r.rows.forEach(x=>{ x.an=2027; x.gamme+=" 2027"; x.chips=x.chips.concat([["info","Tarif 2027"]]); });
+    r.rows.forEach(x=>{ x.an=2027; x.gamme+=" 2027"; if(!x.relais26) x.chips=x.chips.concat([["info","Tarif 2027"]]); });
     rows=rows.concat(r.rows); warns=warns.concat(r.warns.map(w=>"2027 — "+w));
   });
   rows.sort((x,y)=>(x.total||0)-(y.total||0));
