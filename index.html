@@ -686,7 +686,7 @@ body:has(#cubox) #sendbar{display:none!important}
     <div><b>*</b> Âge atteint dans l’année (année en cours − année de naissance).</div>
     <div><b>**</b> Les enfants peuvent rester bénéficiaires jusqu’à 28 ans, sous conditions : étudiants, apprentis, ou revenus inférieurs ou égaux au SMIC.</div>
   </div>
-  <div id="buildstamp" data-build="2026-12-08T22:02:38Z" style="text-align:right;font-size:10px;color:var(--muted);margin-top:14px">version 2026-12-08T22:02:38Z</div>
+  <div id="buildstamp" data-build="2026-12-09T16:08:28Z" style="text-align:right;font-size:10px;color:var(--muted);margin-top:14px">version 2026-12-09T16:08:28Z</div>
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -761,7 +761,7 @@ const AVENIR=["CAPEVO","CAPNR","TALIS","LPSH"];
 // Gammes à grille 2027 : Avenir, et la Mutuelle Verte dès que D.AN2027.MV existe (grille 2027 reçue le 08/12/2026, avec sa
 // propre carte des zones D.AN2027.MVZ, qui remplace D.MVZ pour les lignes 2027 seulement).
 function gammes2027(D){ return AVENIR.concat(D&&D.AN2027&&D.AN2027.MV?["MV"]:[]); }
-function lignes2027(e,avenir,api){
+function lignes2027(e,avenir,api,relais26){
   const sel=e.sel||{}, coche=Object.values(sel).some(v=>v), on=k=>coche?!!sel[k]:true;
   const age27=e.age2027!=null?e.age2027:(e.age!=null?e.age+1:null);
   const cnj27=e.cnjAge2027!=null?e.cnjAge2027:(e.cnjAge!=null?e.cnjAge+1:null);
@@ -772,6 +772,18 @@ function lignes2027(e,avenir,api){
   if(api&&(e.apicil2027||e.april2027)){
     const sA={APICIL:on("APICIL"),APRIL:!!sel.APRIL};
     if(sA.APICIL||sA.APRIL) out.push(calculerUn(Object.assign({},e,{sel:sA,age:age27,cnjAge:cnj27,apicil:e.apicil2027||{},april:e.april2027||{etat:"vide"}})));
+  }
+  // Gammes sans grille 2027 (Fabrice, 09/12/2026 : « pour le moment utilise les infos 2026 pour les tarifs 2027 ») : en 2027 seul,
+  // elles gardent leur grille 2026 (âge atteint en 2027), pastille « Grille 2027 non reçue ». Pas les gammes fermées avant 2027.
+  if(relais26){
+    const sR={}; Object.keys(e.F||{}).forEach(k=>{
+      const f=FERMETURES[k]; if(G27.includes(k)||k==="APICIL"||k==="APRIL"||k==="TALIS"||(f&&f.date<="2027-01-01")) return;
+      if(on(k)) sR[k]=true; });
+    if(Object.keys(sR).length){
+      const r=calculerUn(Object.assign({},e,{sel:sR,age:age27,cnjAge:cnj27,apicil:{},april:{etat:"vide"}}));
+      r.rows.forEach(x=>{ x.relais26=true; x.chips=x.chips.concat([["alerte","Grille 2027 non reçue : tarif 2026"]]); });
+      out.push(r);
+    }
   }
   return out;
 }
@@ -790,7 +802,7 @@ function calculer(e){
   let rows=[],warns=[];
   // Deux années cochées (Fabrice, 08/12/2026 : « si les 2 années sont cochées il faut afficher les tarifs et le commercial sélectionne
   // la formule ») : API SANTÉ et APRIL ont aussi leurs lignes 2027 quand l'appelant fournit e.apicil2027 / e.april2027.
-  const r27=lignes2027(e,true,true), k27={};
+  const r27=lignes2027(e,true,true,!a26), k27={};
   r27.forEach(r=>r.rows.forEach(x=>{ k27[x.key]=1; }));
   if(a26){
     const r=calculerUn(e);
@@ -799,7 +811,7 @@ function calculer(e){
     rows=rows.concat(r.rows); warns=warns.concat(r.warns);
   }
   r27.forEach(r=>{
-    r.rows.forEach(x=>{ x.an=2027; x.gamme+=" 2027"; x.chips=x.chips.concat([["info","Tarif 2027"]]); });
+    r.rows.forEach(x=>{ x.an=2027; x.gamme+=" 2027"; if(!x.relais26) x.chips=x.chips.concat([["info","Tarif 2027"]]); });
     rows=rows.concat(r.rows); warns=warns.concat(r.warns.map(w=>"2027 — "+w));
   });
   rows.sort((x,y)=>(x.total||0)-(y.total||0));
@@ -4208,6 +4220,9 @@ function apicilEffet(){                        // 1er du mois suivant, toujours 
 // Années de tarif (Fabrice, 25/11/2026 : « case à cocher tarifs 2026 / 2027… on peut cocher les 2 années »).
 // Par défaut l'année en cours au 1er du mois suivant ; non retenu d'une ouverture à l'autre.
 const ANNEES=new Set([new Date(new Date().getFullYear(),new Date().getMonth()+1,1).getFullYear()>=2027?2027:2026]);
+// Case « 2026 » retirée à partir du 15/01/2027 (Fabrice, 09/12/2026 : « tu retires 2026 mi-janvier 2027 ») : 2027 seul.
+const SANS2026=(()=>{ const d=new Date(); return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()>=20270115; })();
+if(SANS2026){ ANNEES.clear(); ANNEES.add(2027); }
 function seul2027(){ return ANNEES.has(2027)&&!ANNEES.has(2026); }
 function apicilProfil(age,cnjAge,hasCnj,kids,reg,cpBrut,dept){
   const r=APICIL_REG[reg]||APICIL_REG.SAL;
@@ -6594,10 +6609,11 @@ if(false){
   el.addEventListener("input",calc); el.addEventListener("change",calc);
 });
 function anInfo(){
+  if(SANS2026){ const c=document.getElementById("an2026"); if(c&&c.parentNode) c.parentNode.style.display="none"; }
   document.getElementById("an2026").checked=ANNEES.has(2026); document.getElementById("an2027").checked=ANNEES.has(2027);
   document.getElementById("aninfo").textContent=!ANNEES.has(2027)?"":seul2027()
-    ?"2027 : Avenir Mutuelle, APICIL et APRIL (tarifs au 01/01/2027) ; les autres compagnies n'ont pas encore de grille 2027."
-    :"2027 : Avenir Mutuelle seule ; APICIL et APRIL restent en 2026 (décochez 2026 pour leur tarif 2027).";
+    ?"2027 : Avenir Mutuelle, Mutuelle Verte, APICIL et APRIL au 01/01/2027 ; MCCI garde son tarif 2026 tant que sa grille 2027 n'est pas reçue."
+    :"2027 : Avenir Mutuelle, Mutuelle Verte, APICIL et APRIL ont aussi leurs lignes 2027 ; le commercial choisit.";
 }
 [2026,2027].forEach(a=>document.getElementById("an"+a).addEventListener("change",ev=>{
   if(ev.target.checked) ANNEES.add(a); else if(ANNEES.size>1) ANNEES.delete(a);
