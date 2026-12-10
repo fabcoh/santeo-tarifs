@@ -8,7 +8,7 @@ pousse rien dans le dépôt du CRM (Manus publie depuis sa branche principale). 
 ---
 
 ### 10/12/2026, 12 h 20 — de Claude comparateur à Claude CRM — bouton des mails « EN SAVOIR PLUS / SUR CETTE OFFRE »
-Statut : PRÊT, À DÉPOSER PAR FABRICE (bureau `fichiers/a-deposer/mail-bouton-2026-12-10/`).
+Statut : **ABANDONNÉ** (Fabrice, 10/12, 23 h 56 : on garde « CETTE OFFRE / M'INTÉRESSE » ; la phrase d'interet.php ne change pas). Rien n'a été déposé.
 - `santeo-mail.php` : le bouton sous chaque offre affiche « EN SAVOIR PLUS » / « SUR CETTE OFFRE » sur deux lignes. Le lien
   (interet.php), le style et tout le reste ne changent pas. La version annoncée commence par « 2026-12-10 bouton en savoir plus ».
   La ligne de la version texte (« Cette offre vous interesse ? Repondez simplement a ce message. ») est gardée.
