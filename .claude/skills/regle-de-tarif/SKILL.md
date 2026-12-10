@@ -33,7 +33,7 @@ ailleurs que dans ces fichiers n'existe que pour la page.
 2. Corriger, refaire le même appel, plus deux ou trois profils voisins (bornes d'âge, couple,
    enfants, TNS, Alsace-Moselle). Règle de Fabrice : **ne jamais sortir un tarif qui peut tromper**
    — une gamme non éligible n'a pas de ligne, et une alerte (`warns`) dit pourquoi.
-3. Noter la règle dans « Règles métier à ne pas casser » du `CLAUDE.md` (date, phrase de Fabrice).
+3. Noter la règle en entier dans « Règles métier à ne pas casser » de `docs/regles/CLAUDE-complet.md` (date, phrase de Fabrice), et en une ligne avec renvoi dans `CLAUDE.md`.
 4. Publier (compétence `publier`). L'Action refait `docs/tg/` si l'empreinte change.
 5. **Prévenir le CRM** dans `docs/carnet/ECHANGES.md` (compétence `carnet-crm`) : fichier, commit,
    ce qui change pour un même profil, et ce qu'il doit refaire (recopier `moteur.js` en

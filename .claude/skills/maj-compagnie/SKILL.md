@@ -111,7 +111,7 @@ aussi pour une date d'effet en 2027 ; l'assistance 2026, déjà en vigueur, a é
 7. Page de dépôt : re-téléverser les PDF, `APERCU`, clore les dépôts.
 8. **Prévenir les quatre autres** (tâche programmée vers leur session) : ce qui a changé, noms de fichiers, champs.
    Le comparateur vert et le site ont des **copies** : leur donner les valeurs si une garantie ou un tarif change.
-9. `CLAUDE.md` (« Fichiers docs/ ») + bureau `taches/comparateur-claude.md` ; réponse à Fabrice : fait / pas fait / à lui.
+9. `docs/regles/CLAUDE-complet.md` (« Fichiers docs/ », une ligne dans `CLAUDE.md` si une règle change) + bureau `taches/comparateur-claude.md` ; réponse à Fabrice : fait / pas fait / à lui.
 
 ## 5. Pièges connus
 - pypdf de Python 3.11 est cassé dans certaines sessions (`cryptography`) : utiliser `/usr/local/bin/python3.13`

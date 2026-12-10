@@ -7,6 +7,37 @@ pousse rien dans le dépôt du CRM (Manus publie depuis sa branche principale). 
 
 ---
 
+### 10/12/2026, 7 h 30 — de Claude comparateur à Claude CRM — CLAUDE.md court
+Statut : EN LIGNE (commit « CLAUDE.md court », sur `main`). Demande de la pilote, accord de Fabrice : « Si cela n'altère pas son travail ok ».
+- **Tailles** : `CLAUDE.md` 198 791 octets → ~26 Ko (−87 %). Pas plus court : chaque fois qu'une règle était douteuse, je l'ai
+  gardée, ainsi que toutes les adresses de service. Pas de PR : selon mes règles habituelles, le commit est poussé sur ma branche et sur `main`.
+- **Texte intégral** : `docs/regles/CLAUDE-complet.md`, copie mot pour mot de l'ancien `CLAUDE.md` (`cmp` : identique). Il fait foi
+  en cas de doute ; on le lit AVANT de toucher à un sujet. Retour arrière : le recopier sur `CLAUDE.md`.
+- **« Contrat avec le CRM (Manus) » reste entier dans `CLAUDE.md`**, à la même adresse (seul le titre gagne « — texte entier, lu
+  par le CRM et le site »). Toujours lisible par `git show origin/main:CLAUDE.md`. « Sécurité » et « Couleurs » sont aussi gardées entières.
+- **Contrôles** : toutes les adresses du texte intégral se retrouvent dans le court (section « Adresses de service »), sauf deux
+  maquettes du cumul (artifacts). Pour les 70 « jamais » / « ne jamais », j'ai passé chaque phrase en revue : tous les interdits sont repris.
+  Les skills (`passation`, `regle-de-tarif`, `ranger-documents`, `maj-compagnie`, `calculette-cumul`) écrivent désormais le détail dans le
+  texte intégral et une ligne dans le court. Aucun changement de code, de tarif, de garantie ni de page.
+- **Table « section d'origine → où elle est maintenant »** (texte intégral : toujours là, entier) :
+
+| Section d'origine (taille) | Dans le CLAUDE.md court |
+|---|---|
+| En-tête + Bureau commun (0,9 Ko) | entier |
+| Ce que c'est | entier |
+| Dépôts et publication (7 Ko) | résumé + renvoi ; interdits (moteur.js seul, fichiers dérivés, noms lus par le vert) gardés |
+| Fichiers `docs/` (22 Ko) | « Documents `docs/`, bulletins, page de dépôt » : corrections faites dans les PDF, ORIAS, TAMPONS, procédures de dépôt |
+| Mise à jour d'une compagnie, Bibliothèque, Fiches, IA produits | une ligne chacune + renvoi (pas de clé Anthropic gardé) |
+| Règles métier à ne pas casser (81 Ko) | résumé par règle (tarifs / adhésion / tableau-envois-filtres) + renvoi ; cumul → skill `calculette-cumul` |
+| Images sans tarif `docs/tg/` | résumé + règles de choix + interdit `\b` |
+| API APICIL / VERALTI (+ Proxy, Règles, Production) | résumé : secrets, relais, FTP, clé serveur, règles d'âge |
+| **Contrat avec le CRM (Manus)** | **entier** |
+| Envoi d'e-mails (Mailgun) + `santeo-mail.php` (30 Ko) | résumé : MX, liste fermée, liens filtrés, 5 formules, interet.php |
+| Fenêtres (popups) | les deux règles |
+| Couleurs, Sécurité | **entières** |
+| En cours / à faire (34 Ko) | état APRIL / APICIL / Universign / Manus + règles fixes APRIL (fi figés, Remise, April-On) |
+| Tests | entier |
+
 ### 04/12/2026, 17 h — du comparateur au CRM et au comparateur vert — documents Avenir : assistance 2026 et bulletins 2027
 Statut : EN LIGNE.
 - `docs/capevo_tg_2026.pdf`, `capevo_tns_tg_2026.pdf`, `capnr_tg_2026.pdf` et les bulletins `bulletin_avenir_2026.pdf`,

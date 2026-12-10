@@ -16,7 +16,7 @@ avant de publier ; un écart arrête la publication).
 2. La coder dans `src/tableau.js` (calcul) ou `src/comparateur.html` (fenêtre, réglages).
 3. Si c'est une règle de calcul vérifiable, l'ajouter à `tools/verif_cumul.js` (invariant ou cas relu à la main).
 4. `node tools/verif_cumul.js`, test Playwright de la vignette (412 px, zéro erreur JS), image relue.
-5. Une ligne dans `CLAUDE.md` (« 🧮 Cumul ») et, si le CRM est concerné, dans `docs/carnet/ECHANGES.md`. Puis publier.
+5. Une ligne dans `docs/regles/CLAUDE-complet.md` (« 🧮 Cumul ») et, si le CRM est concerné, dans `docs/carnet/ECHANGES.md`. Puis publier.
 
 ## Règles absolues (ne jamais casser)
 

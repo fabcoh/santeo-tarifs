@@ -36,4 +36,4 @@ pour octet au fichier en place (`cmp`, `sha256sum`) : un doublon ne se range pas
 - Page de dépôt : téléverser le PDF dans ses assets (`Artifact publish asset:true`) et mettre à jour
   `APERCU` ; `update` du dépôt : `statut` `remplace` ou `refuse`, `traiteLe`, `reponse` en une ligne ;
   nom changé → `catalogue/etat`.
-- Noter le dépôt dans « Fichiers docs/ » du `CLAUDE.md` (ce qui a changé, ce qui est identique).
+- Noter le dépôt dans « Fichiers docs/ » du texte intégral `docs/regles/CLAUDE-complet.md` (ce qui a changé, ce qui est identique), et une ligne dans `CLAUDE.md` si une règle change.

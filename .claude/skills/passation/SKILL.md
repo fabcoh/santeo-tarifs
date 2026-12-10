@@ -5,7 +5,7 @@ description: Reprendre le travail du comparateur après un résumé de conversat
 
 # Passation
 
-1. **Lire `CLAUDE.md` en entier** : règles métier, sécurité, et la section « En cours / à faire ».
+1. **Lire `CLAUDE.md` en entier** (résumé des règles), puis dans `docs/regles/CLAUDE-complet.md` (texte intégral, fait foi) les sections du sujet du jour et « En cours / à faire ».
    Ce qui y est écrit l'emporte sur un résumé de conversation.
 2. **État du dépôt** : `git status --short`, `git log --oneline -8`, `git fetch -q origin main` puis
    `git log origin/main --oneline -3` (la construction automatique a-t-elle suivi ?). Un fichier
@@ -17,7 +17,7 @@ description: Reprendre le travail du comparateur après un résumé de conversat
    (recopier dans `docs/liens_adhesion.json`).
 5. **Reprendre la dernière demande de Fabrice**, pas une tâche de la liste : une étape à la fois, en
    français, réponse courte. Un relais à déposer = lui donner la ligne `curl -T` puis vérifier la version.
-6. **Avant de finir** : noter dans `CLAUDE.md` ce qui a été décidé (date, phrase de Fabrice), ce qui
+6. **Avant de finir** : noter dans `docs/regles/CLAUDE-complet.md` (en entier) et `CLAUDE.md` (une ligne) ce qui a été décidé (date, phrase de Fabrice), ce qui
    est en ligne et vérifié, ce qui reste ouvert ; publier.
 
 Jamais : répéter un secret vu dans la conversation, écrire un code d'accès en clair, pousser chez le CRM.
