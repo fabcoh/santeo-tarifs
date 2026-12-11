@@ -686,7 +686,7 @@ body:has(#cubox) #sendbar{display:none!important}
     <div><b>*</b> Âge atteint dans l’année (année en cours − année de naissance).</div>
     <div><b>**</b> Les enfants peuvent rester bénéficiaires jusqu’à 28 ans, sous conditions : étudiants, apprentis, ou revenus inférieurs ou égaux au SMIC.</div>
   </div>
-  <div id="buildstamp" data-build="2026-12-09T16:08:28Z" style="text-align:right;font-size:10px;color:var(--muted);margin-top:14px">version 2026-12-09T16:08:28Z</div>
+  <div id="buildstamp" data-build="2026-12-11T17:11:31Z" style="text-align:right;font-size:10px;color:var(--muted);margin-top:14px">version 2026-12-11T17:11:31Z</div>
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -4054,17 +4054,17 @@ function renderTG(cols,title,sub,note,single){
         const b64=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(",")[1]);fr.onerror=rej;fr.readAsDataURL(blob);});
         const dep={kind:"image",filename:fname,mime:"image/png",data:b64,caption:"Tableau de garantie — "+nm};
         const cR=ov.querySelector('#tgresume'); if(cR&&cR.checked) dep.resumes=resumesCRM(cols);
-        await crmDepot(dep);
-        const resMsg=dep.resumes?" avec les résumés":"";
+        const dR=await crmDepot(dep);
+        const resMsg=depotMsg(dR,!!dep.resumes);
         if(sansMail){
           stat("✅ Image déposée"+resMsg+" — retour à la conversation…");
-          setTimeout(()=>{fermerTableaux();bandeauOk("✅ Image déposée"+resMsg);crmBack();},1200);
+          setTimeout(()=>{fermerTableaux();bandeauOk("✅ Image déposée"+resMsg);crmBack();},(dR&&dR.imageEnvoyee===false)?5000:1200);
           btn.disabled=false; btn.innerHTML=old; return;
         }
         // Le même clic envoie le courrier au prospect (Fabrice, 26/09/2026) et en dépose la copie
         // dans la conversation, pour la garder ou la renvoyer depuis le CRM. Sans adresse, l'image
         // part seule : jamais de blocage.
-        let mailMsg="", attente=1200, mailEtat="";   // mailEtat : lu par le mode automatique (window.AUTO)
+        let mailMsg="", attente=(dR&&dR.imageEnvoyee===false)?5000:1200, mailEtat="";   // mailEtat : lu par le mode automatique (window.AUTO)
         const dest=String((PR&&PR.email)||"").trim();
         const tgm=mailTableau(cols), cleM=envoiCle(dest,tgm), dejaM=envoiRecent(cleM);
         const adrOk=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(dest);
@@ -4090,11 +4090,11 @@ function renderTG(cols,title,sub,note,single){
           }catch(_){mailMsg=" · ⚠ mail non envoyé : service injoignable";attente=5000;mailEtat="erreur";}
         } else {mailMsg=" · mail non envoyé : pas d'adresse";attente=3500;mailEtat="sans-adresse";}
         // Mode automatique : la fin se signale à l'appelant, la page ne repart pas vers la conversation.
-        if(window.AUTO){ stat("✅ Image déposée"+mailMsg); window.AUTO.fin({etat:"ok",depot:true,mail:mailEtat,detail:("Image déposée"+mailMsg)}); btn.disabled=false; btn.innerHTML=old; return; }
-        stat("✅ Image déposée"+mailMsg+" — retour à la conversation…");
+        if(window.AUTO){ stat("✅ Image déposée"+resMsg+mailMsg); window.AUTO.fin({etat:"ok",depot:true,mail:mailEtat,detail:("Image déposée"+resMsg+mailMsg)}); btn.disabled=false; btn.innerHTML=old; return; }
+        stat("✅ Image déposée"+resMsg+mailMsg+" — retour à la conversation…");
         const back=document.createElement("button");back.textContent="↩ Revenir au CRM";back.style.cssText=bst;back.addEventListener("click",crmBack);btn.after(back);
         // Le tableau se referme seul, un bandeau garde la confirmation, puis retour à la conversation.
-        setTimeout(()=>{fermerTableaux();bandeauOk("✅ Image déposée"+mailMsg);crmBack();},attente);
+        setTimeout(()=>{fermerTableaux();bandeauOk("✅ Image déposée"+resMsg+mailMsg);crmBack();},attente);
       }
     }catch(err){ try{if(rejectImg)rejectImg(err);}catch(_){};
       if(a==="crm"&&window.AUTO){
@@ -4614,6 +4614,14 @@ function resumesCRM(cols){
     if(RESUMES_P27&&r&&r.prix2027!=null) return {cle,prix,prix2027:Math.round(r.prix2027*100)/100};
     return {cle,prix};
   });
+}
+// Ce que le CRM a fait du dépôt d'image : depuis le 26/11/2026 (décision de Fabrice, côté CRM) l'image est rangée
+// dans la conversation mais ne part plus sur WhatsApp ; seuls les résumés partent (11/12/2026 : dire la vérité).
+function depotMsg(d,avecRes){
+  if(!d||typeof d!=="object"||d.imageEnvoyee!==false) return avecRes?" avec les résumés":"";
+  const n=(typeof d.envoyes==="number")?d.envoyes:null;
+  return " dans le CRM — ⚠ image NON envoyée sur WhatsApp (réglage du CRM)"
+    +(n?" · "+n+" résumé"+(n>1?"s":"")+" envoyé"+(n>1?"s":""):" · aucun résumé envoyé");
 }
 async function crmDepot(payload){
   const body=JSON.stringify(Object.assign({token:window.CRMLINK.token},payload));
@@ -5789,9 +5797,22 @@ async function souscrire(o){
 }
 
 let RENDU_PREC="";
+// Une formule cochée (ou retenue par un modèle de filtre) sous sa clé d'une année reprend la même formule de l'autre
+// année quand le tableau n'a que celle-ci (11/12/2026, Fabrice : modèle « 3 OFFRES 100 150 200 » enregistré en 2026,
+// tarifs 2027 seuls → « Afficher la sélection » vide, Garanties et Capture sans effet). « K|fi » ↔ « K|fi|2027 ».
+function selRecale(rows){
+  if(!SENDSEL.size&&!RECO) return;
+  const ks=new Set(rows.map(r=>Tableau.cle(r)));
+  const autre=k=>/\|2027$/.test(k)?k.slice(0,-5):k+"|2027";
+  let ch=false;
+  for(const k of [...SENDSEL]){ if(ks.has(k)) continue; const a=autre(k); if(ks.has(a)&&!SENDSEL.has(a)){ SENDSEL.delete(k); SENDSEL.add(a); ch=true; } }
+  if(RECO&&!ks.has(RECO)&&ks.has(autre(RECO))) RECO=autre(RECO);
+  if(ch) updateSendBar();
+}
 function render(rows,warns){
   const finfo=fapplique(rows);
   rows=finfo.rows; fmaj(finfo);
+  selRecale(rows);
   if(VOIRSEL&&SENDSEL.size){
     const n0=rows.length; rows=rows.filter(r=>SENDSEL.has(Tableau.cle(r)));
     warns=warns.concat(["👁 Sélection seule : "+rows.length+" formule"+(rows.length>1?"s":"")+" cochée"+(rows.length>1?"s":"")+" sur "+n0
