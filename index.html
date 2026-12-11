@@ -686,7 +686,7 @@ body:has(#cubox) #sendbar{display:none!important}
     <div><b>*</b> Âge atteint dans l’année (année en cours − année de naissance).</div>
     <div><b>**</b> Les enfants peuvent rester bénéficiaires jusqu’à 28 ans, sous conditions : étudiants, apprentis, ou revenus inférieurs ou égaux au SMIC.</div>
   </div>
-  <div id="buildstamp" data-build="2026-12-11T17:11:31Z" style="text-align:right;font-size:10px;color:var(--muted);margin-top:14px">version 2026-12-11T17:11:31Z</div>
+  <div id="buildstamp" data-build="2026-12-11T20:16:46Z" style="text-align:right;font-size:10px;color:var(--muted);margin-top:14px">version 2026-12-11T20:16:46Z</div>
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -4620,7 +4620,10 @@ function resumesCRM(cols){
 function depotMsg(d,avecRes){
   if(!d||typeof d!=="object"||d.imageEnvoyee!==false) return avecRes?" avec les résumés":"";
   const n=(typeof d.envoyes==="number")?d.envoyes:null;
-  return " dans le CRM — ⚠ image NON envoyée sur WhatsApp (réglage du CRM)"
+  // Depuis le 11/12/2026 (PR #944 du CRM) l'image repart ; imageEnvoyee:false = envoi impossible, l'image attend dans la
+  // zone d'envoi de la conversation (raison du CRM affichée si elle est donnée).
+  const why=(typeof d.raison==="string"&&d.raison.trim())?d.raison.trim().slice(0,140):"elle attend dans la zone d'envoi de la conversation";
+  return " dans le CRM — ⚠ image NON envoyée sur WhatsApp ("+why+")"
     +(n?" · "+n+" résumé"+(n>1?"s":"")+" envoyé"+(n>1?"s":""):" · aucun résumé envoyé");
 }
 async function crmDepot(payload){
