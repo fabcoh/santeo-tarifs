@@ -725,6 +725,13 @@ Reliée au CRM WhatsApp développé par « Manus » (serveur `https://whatsappcr
   bonne. Pastille 🔎 sous chaque formule avec la ligne trouvée ; une formule sans relevé détaillé est comptée incomparable (écartée).
   Un mot présent dans aucune ligne est ignoré et signalé. `docs/garanties_detail.json` est chargé au premier mot de détail. Test :
   scratchpad `w/t_detail.js`.
+- **L'image du tableau ne part plus sur WhatsApp** (constaté le 11/12/2026 : Fabrice, « la capture ne part plus dans WhatsApp, mobile
+  ou fixe ») : le CRM (`server/comparateurDepot.ts`) la range dans la conversation sans l'envoyer depuis le 26/11/2026, décision de Fabrice
+  là-bas (« on va retirer le tableau de garantie envoyé sur WhatsApp et garder le mini résumé ») ; il répond `imageEnvoyee:false`. La page
+  l'affiche désormais (`depotMsg` : « ⚠ image NON envoyée sur WhatsApp (réglage du CRM) · n résumés envoyés »), au lieu de « ✅ Image déposée ».
+- **Formules cochées d'une autre année** (11/12/2026, même capture : modèle « 3 OFFRES 100 150 200 » enregistré en 2026, tarifs 2027 seuls →
+  sélection vide, « Garanties » et « Capture » sans effet) : `selRecale(rows)` remplace dans `SENDSEL` (et `RECO`) une clé « K|fi » absente du
+  tableau par « K|fi|2027 » (et l'inverse). Test : scratchpad `w/t_sel27.js`.
 - **Case « tout cocher »** en tête de la colonne des cases (Fabrice, 26/09/2026) : coche ou décoche toutes les
   formules affichées — donc après filtres et périmètre. Pleine si toutes le sont, tiret si une partie
   (`syncSendAll()`). **`buildHead()` ne remplace l'en-tête que s'il a changé** : quitter un champ (CP…) recalcule
