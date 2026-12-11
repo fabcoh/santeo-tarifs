@@ -104,8 +104,8 @@ Tableau de garantie, envois, filtres :
 - Barre unique du tableau (Sans tarifs, messagerie, WhatsApp, ⬇, Envoyer par mail, autre destinataire, Envoyer dans le CRM) ;
   **« Envoyer dans le CRM » envoie aussi le mail** (image seule sans e-mail sur la fiche) ; copie du courrier déposée au CRM ;
   **anti-doublon 10 min** ; fenêtres fermées après un envoi réussi ; case « Résumé WhatsApp » cochée par défaut (résumés `cle`/`prix`) ;
-  bouton WhatsApp depuis le CRM = dépôt image + résumés sans mail ; « Résumés seuls ». **Le CRM n'envoie plus l'image sur WhatsApp
-  depuis le 26/11/2026** (décision de Fabrice, côté CRM) : la page le dit (`depotMsg`). Formules cochées / modèles recalés 2026 ↔ 2027 (`selRecale`).
+  bouton WhatsApp depuis le CRM = dépôt image + résumés sans mail ; « Résumés seuls ». L'image repart sur WhatsApp depuis le
+  11/12/2026 (CRM PR #944, après un arrêt du 26/11) ; `imageEnvoyee:false` = envoi impossible, la page le dit (`depotMsg`). Formules cochées / modèles recalés 2026 ↔ 2027 (`selRecale`).
 - Bas du tableau court (`Tableau.piedCourt` : « contrat non responsable », base du devis valable 10 jours, logo + `Tableau.legal`) ;
   tableau en blocs (`Tableau.BLOCS`) ; mise en avant de lignes ; légende sans civilité, courrier « Bonjour Prénom NOM ».
 - **Une image n'est jamais cliquable** : liens et limites repris dans le texte qui l'accompagne.

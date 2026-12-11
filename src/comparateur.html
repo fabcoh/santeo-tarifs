@@ -3388,7 +3388,10 @@ function resumesCRM(cols){
 function depotMsg(d,avecRes){
   if(!d||typeof d!=="object"||d.imageEnvoyee!==false) return avecRes?" avec les résumés":"";
   const n=(typeof d.envoyes==="number")?d.envoyes:null;
-  return " dans le CRM — ⚠ image NON envoyée sur WhatsApp (réglage du CRM)"
+  // Depuis le 11/12/2026 (PR #944 du CRM) l'image repart ; imageEnvoyee:false = envoi impossible, l'image attend dans la
+  // zone d'envoi de la conversation (raison du CRM affichée si elle est donnée).
+  const why=(typeof d.raison==="string"&&d.raison.trim())?d.raison.trim().slice(0,140):"elle attend dans la zone d'envoi de la conversation";
+  return " dans le CRM — ⚠ image NON envoyée sur WhatsApp ("+why+")"
     +(n?" · "+n+" résumé"+(n>1?"s":"")+" envoyé"+(n>1?"s":""):" · aucun résumé envoyé");
 }
 async function crmDepot(payload){

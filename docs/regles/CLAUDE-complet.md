@@ -729,6 +729,8 @@ Reliée au CRM WhatsApp développé par « Manus » (serveur `https://whatsappcr
   ou fixe ») : le CRM (`server/comparateurDepot.ts`) la range dans la conversation sans l'envoyer depuis le 26/11/2026, décision de Fabrice
   là-bas (« on va retirer le tableau de garantie envoyé sur WhatsApp et garder le mini résumé ») ; il répond `imageEnvoyee:false`. La page
   l'affiche désormais (`depotMsg` : « ⚠ image NON envoyée sur WhatsApp (réglage du CRM) · n résumés envoyés »), au lieu de « ✅ Image déposée ».
+  **Rétabli le 11/12/2026 au soir** (« Oui » de Fabrice, PR #944 du CRM, en ligne à 21 h) : l'image repart, `imageEnvoyee:true` ;
+  `false` = envoi impossible, l'image attend dans la zone d'envoi (la page affiche la `raison` du CRM si elle est donnée).
 - **Formules cochées d'une autre année** (11/12/2026, même capture : modèle « 3 OFFRES 100 150 200 » enregistré en 2026, tarifs 2027 seuls →
   sélection vide, « Garanties » et « Capture » sans effet) : `selRecale(rows)` remplace dans `SENDSEL` (et `RECO`) une clé « K|fi » absente du
   tableau par « K|fi|2027 » (et l'inverse). Test : scratchpad `w/t_sel27.js`.
