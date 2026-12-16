@@ -344,6 +344,17 @@ Reliée au CRM WhatsApp développé par « Manus » (serveur `https://whatsappcr
   (page et mail « Intérêt confirmé »). Aussi (Fabrice, « ok », 25/11/2026) : **PDF joint** (« (2027 : x €/m) » gris, plus petit, au-dessus du prix tamponné, `total27`),
   **calculette Cumul** et **comparatif** (`o.tarifs27`, `.cu-p27`, `CUMUL_T27`). **Résumés CRM** : `prix2027` prêt derrière
   `RESUMES_P27=true` depuis le 25/11/2026 (le CRM WhatsApp l’accepte ; affichage dans le résumé à venir chez lui). Tests : scratchpad `w/t_p27.js`, `w/t_cu27.js`.
+- **Mail en mode 2027 (pilote, 16/12/2026, après l'appel d'une cliente qui découvrait la hausse 2027 sur un mail du 25/11 à
+  10 h 27, envoyé avant l'arrivée des grilles 2027 à 12 h 06 et des parenthèses à 16 h 24 ; règle de Fabrice : « tant que tu es en 2026,
+  tu mets une petite parenthèse avec le tarif 2027, systématiquement sur tous les documents »).** Constats et corrections (c742407) :
+  depuis le 01/12 la case 2027 est cochée seule par défaut, le prix du mail est donc le tarif 2027 (nom suivi de « 2027 »), sans
+  parenthèse ; 2026 coché seul → prix 2026 + « (tarif 2027 : x) » (mail, PDF joint, « Cette offre m'intéresse »). Défauts corrigés :
+  les colonnes du mail portent `an` (sinon `pdfsTarifs` ne retrouve pas la ligne 2027 : **aucun PDF joint du 01/12 au 16/12**) ; le
+  mode `#auto` retrouve les formules par `Tableau.cle` (suffixe `|2027` ; il échouait depuis le 01/12) ; une gamme sans grille 2027
+  (`relais26`) n'est **jamais écrite « 2027 »** dans le mail et ses limites disent « Tarif 2026 : la compagnie n'a pas encore publié
+  son tarif 2027 » ; le tampon des PDF écrit « 2027 : » devant un vrai tarif 2027. Le devoir de conseil / bulletin garde la seule
+  cotisation du contrat (champ trop étroit, à décider par Fabrice). interet.php recalculait toujours en 2026 : correctif préparé
+  (bureau `fichiers/a-deposer/tarif2027-interet-2026-12-16/`), l'année se lit au nom de l'offre terminé par « 2027 ».
 - **Mutuelle Verte 2027** (Fabrice, 08/12/2026 : zip « tarifs2027courtier » + bulletin « Adhesion mutuelle verte - capi finance 2027 ») :
   grilles Z1–Z4 et Alsace-Moselle dans `tarifs_all.json → AN2027.MV` (« 85 et + » = clé 85, environ +7 % GCI 100–300, +10 % GCI 500) et
   **nouvelle carte des zones** `AN2027.MVZ` (13 départements changent : 04 05 26 84 → 3, 34 → 4, 11 23 87 → 2, 25 70 76 88 90 → 1 ; `MVZ`

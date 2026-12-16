@@ -78,6 +78,7 @@ Tarifs et éligibilité (dans `src/moteur.js` ; skill `regle-de-tarif`) :
 - **Tarifs 2027** : `AN2027` (Avenir, MV + carte `MVZ` 2027) ; cases **Tarifs ☐ 2026 ☐ 2027** ; deux années → APICIL / APRIL ont aussi
   leurs lignes 2027 ; gamme sans grille 2027 → grille 2026 à l'âge 2027 + pastille rouge « Grille 2027 non reçue : tarif 2026 » ;
   **case 2026 retirée à partir du 15/01/2027** (`SANS2026`) ; parenthèse « (tarif 2027 : x €) » partout tant qu'on est en 2026.
+  Gamme sans grille 2027 : jamais écrite « 2027 » dans le mail (« Tarif 2026 : … pas encore publié ») ; offre 2027 = nom terminé par « 2027 » (interet.php s'y fie).
   TALIS : adultes dès 18 ans, conjoint à la colonne assuré, jamais d'enfant ; LPS : chaque enfant compté. Jamais aucune année cochée.
 - **Mutuelle Verte** : prothèses à deux taux (`dent` = taux bas pour les calculs, `dentV` dents visibles, affichés tous deux) ;
   GCI 500 non responsable ; tableaux de garantie 2027 un par formule.
