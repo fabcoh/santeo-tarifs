@@ -2169,7 +2169,7 @@ async function pdfAvecTarifs(url,marques){
   const pos=[];
   for(const m of marques){ if(m.total==null) continue;
     // Rev N seul et Rev N + renfort tombent au même endroit : le premier prix reste, l'autre n'est pas écrit par-dessus.
-    const k=cleTampon(m.key,m.fi).find(c=>T[c]); if(k&&!pos.some(([t])=>t===T[k]||(t.page===T[k].page&&t.x===T[k].x&&t.y===T[k].y))) pos.push([T[k],prixTampon(m.total),m.total27]); }
+    const k=cleTampon(m.key,m.fi).find(c=>T[c]); if(k&&!pos.some(([t])=>t===T[k]||(t.page===T[k].page&&t.x===T[k].x&&t.y===T[k].y))) pos.push([T[k],(m.an27?"2027 : ":"")+prixTampon(m.total),m.total27]); }   // vrai tarif 2027 : l'année est écrite (pilote, 16/12/2026)
   if(!pos.length) return {octets,poses:0};
   const pdf=await PDFLib.PDFDocument.load(octets,{ignoreEncryption:true});
   const fnt=await pdf.embedFont(PDFLib.StandardFonts.HelveticaBold);
@@ -2199,7 +2199,7 @@ async function pdfsTarifs(tg){
     const r=LASTROWS.find(x=>x.key===c.key&&x.fi===c.fi&&x.an===c.an); if(!r) continue;
     const t=(c.docs||[]).find(d=>estTableau(d.libelle)); if(!t) continue;
     const g=parUrl[t.url]=parUrl[t.url]||{marques:[],ipids:[]};
-    if(!g.marques.some(m=>m.key===c.key&&m.fi===c.fi)) g.marques.push({key:c.key,fi:c.fi,total:r.total,total27:r.prix2027});   // 2026 et 2027 : un seul prix écrit
+    if(!g.marques.some(m=>m.key===c.key&&m.fi===c.fi)) g.marques.push({key:c.key,fi:c.fi,total:r.total,total27:r.prix2027,an27:r.an===2027&&!r.relais26});   // 2026 et 2027 : un seul prix écrit
     for(const d of c.docs) if(d.libelle==="IPID"&&!g.ipids.includes(d.url)) g.ipids.push(d.url);
   }
   const out=[];
@@ -3958,13 +3958,14 @@ function mailTableau(cols){
     // portent déjà dans leurs limites : on ne l'écrit pas deux fois.
     const nr=(g&&g.resp===false&&!/non responsable/i.test(lim||""))?"Contrat NON responsable. ":"";
     // key et fi : le relais en fait le jeton signé du lien « Cette offre m'intéresse ».
-    const a27=c.an===2027?" 2027":"";
-    return {key:c.key, fi:c.fi, gamme:g.label+a27, formule:g.names[c.fi], nom:Tableau.nomComplet(GAR,c.key,c.fi)+a27,
+    // Gamme sans grille 2027 (relais26, décision du 09/12) : tarif 2026, jamais écrit « 2027 » ; dit dans les limites (pilote, 16/12/2026).
+    const rel=!!(r&&r.relais26), a27=c.an===2027&&!rel?" 2027":"";
+    return {key:c.key, fi:c.fi, an:c.an, gamme:g.label+a27, formule:g.names[c.fi], nom:Tableau.nomComplet(GAR,c.key,c.fi)+a27,
             logo:(g.logo||g.ins)?("logo_"+(g.logo||g.ins)+".png"):"", compagnie:(COMP[c.key]||""),
             prix:r?eur(r.total):"", prix2027:(r&&r.prix2027!=null)?eur(r.prix2027):"", reco:RECO===(Tableau.cle(c)),
             // Dans le courrier, sous chaque colonne : GARANTIES puis IPID - NOTICE, rien d'autre (Fabrice, 05/10/2026 : conditions
             // générales et demande d'adhésion APRIL retirées). La fenêtre « Vérifier » de la page les garde.
-            docs:Tableau.documents(GAR,c.key,c.fi,regimeActuel(),c.an).filter(d=>!/^(Conditions générales|Demande d.adhésion)/i.test(d.libelle||d[0]||"")), limites:nr+(lim||"")};
+            docs:Tableau.documents(GAR,c.key,c.fi,regimeActuel(),c.an).filter(d=>!/^(Conditions générales|Demande d.adhésion)/i.test(d.libelle||d[0]||"")), limites:(rel?"Tarif 2026 : la compagnie n'a pas encore publié son tarif 2027. ":"")+nr+(lim||"")};
   });
   return {colonnes:colonnes,lignes:lignes};
 }
@@ -5841,10 +5842,11 @@ const IA_CHEMIN="/api/comparateur/ia";
       if(!sel[f.cle]||absentes.some(a=>a.cle===f.cle&&a.rang===f.rang)) continue;
       const r=LASTROWS.find(x=>x.key===f.cle&&x.fi===f.rang);
       if(!r||r.total==null){ absentes.push({cle:f.cle,rang:f.rang,raison:"non proposée pour ce profil"}); continue; }
-      SENDSEL.add(f.cle+"|"+f.rang); retenues.push({cle:f.cle,rang:f.rang,nom:Tableau.nomComplet(GAR,f.cle,f.rang),tarif:Math.round(r.total*100)/100});
+      SENDSEL.add(Tableau.cle(r)); retenues.push({cle:f.cle,rang:f.rang,nom:Tableau.nomComplet(GAR,f.cle,f.rang),tarif:Math.round(r.total*100)/100});
     }
     if(!retenues.length) return fin({etat:"erreur",depot:false,mail:"non",message:"aucune formule tarifée pour ce profil",absentes});
-    const c=demande.conseillee; RECO=(c&&SENDSEL.has(c.cle+"|"+c.rang))?c.cle+"|"+c.rang:null;
+    // clé du tableau (avec « |2027 » pour une ligne 2027 — case 2027 cochée par défaut depuis le 01/12/2026)
+    const c=demande.conseillee, rc=c&&LASTROWS.find(x=>x.key===c.cle&&x.fi===c.rang); RECO=(rc&&SENDSEL.has(Tableau.cle(rc)))?Tableau.cle(rc):null;
     window.AUTO={exp:exp,fin:o=>fin(Object.assign(o,{formules:retenues,absentes}))};
     viaTableau("crm");
     if(!document.querySelector('#tgov button[data-a="crm"]')) erreur("tableau de garantie non ouvert");
