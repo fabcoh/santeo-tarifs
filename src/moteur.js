@@ -106,7 +106,16 @@ function calculer(e){
   let rows=[],warns=[];
   // Deux années cochées (Fabrice, 08/12/2026 : « si les 2 années sont cochées il faut afficher les tarifs et le commercial sélectionne
   // la formule ») : API SANTÉ et APRIL ont aussi leurs lignes 2027 quand l'appelant fournit e.apicil2027 / e.april2027.
-  const r27=lignes2027(e,true,true,!a26), k27={};
+  // 2027 seul : les gammes sans grille 2027 ne sont PLUS montrées (Fabrice, 17/12/2026 : « Je ne peux pas montrer les offres 2026.
+  // 2027, c'est 2027 » — remplace la règle du 09/12 « utilise les infos 2026 »). e.relais26 === true les remet (essai seulement).
+  const r27=lignes2027(e,true,true,!a26&&e.relais26===true), k27={};
+  if(!a26&&e.relais26!==true){
+    const sel=e.sel||{}, coche=Object.values(sel).some(v=>v), G27=gammes2027(e.D), sans=[];
+    Object.keys(e.F||{}).forEach(k=>{ const f=FERMETURES[k];
+      if(G27.includes(k)||k==="APICIL"||k==="APRIL"||k==="TALIS"||(f&&f.date<="2027-01-01")) return;
+      if(coche?sel[k]:true) sans.push((e.F[k]&&e.F[k].label)||k); });
+    if(sans.length) warns.push("Grille 2027 non reçue, non proposées en 2027 : "+sans.join(", "));
+  }
   r27.forEach(r=>r.rows.forEach(x=>{ k27[x.key]=1; }));
   if(a26){
     const r=calculerUn(e);
