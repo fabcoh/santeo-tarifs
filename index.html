@@ -686,7 +686,7 @@ body:has(#cubox) #sendbar{display:none!important}
     <div><b>*</b> Âge atteint dans l’année (année en cours − année de naissance).</div>
     <div><b>**</b> Les enfants peuvent rester bénéficiaires jusqu’à 28 ans, sous conditions : étudiants, apprentis, ou revenus inférieurs ou égaux au SMIC.</div>
   </div>
-  <div id="buildstamp" data-build="2026-12-17T19:38:10Z" style="text-align:right;font-size:10px;color:var(--muted);margin-top:14px">version 2026-12-17T19:38:10Z</div>
+  <div id="buildstamp" data-build="2026-12-18T14:59:17Z" style="text-align:right;font-size:10px;color:var(--muted);margin-top:14px">version 2026-12-18T14:59:17Z</div>
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -4620,6 +4620,8 @@ function resumesCRM(cols){
     if(c.key==="APRIL"){ const code=APRIL_ORDRE_RANG[Math.floor(c.fi/100)]; cle="APRIL:"+code+"|"+(c.fi%100); }
     const r=LASTROWS.find(x=>x.key===c.key&&x.fi===c.fi&&x.an===c.an);
     const prix=r&&isFinite(r.total)?Math.round(r.total*100)/100:null;
+    // Ligne déjà en 2027 (tarif 2027 = total, prix2027 vide) : le CRM exige l'année du prix (« 2027, c'est 2027 », 17/12) — 18/12/2026
+    if(RESUMES_P27&&r&&r.an===2027&&!r.relais26&&prix!=null) return {cle,prix,prix2027:prix};
     if(RESUMES_P27&&r&&r.prix2027!=null) return {cle,prix,prix2027:Math.round(r.prix2027*100)/100};
     return {cle,prix};
   });
@@ -4658,13 +4660,19 @@ async function deposerResumes(res){
   let d;
   try{ d=await crmDepot({kind:"resumes",resumes:bons}); }
   catch(e){ return {ok:false,txt:"résumés non déposés dans le CRM ("+((e&&(e.status===401||e.status===403))?"lien du CRM expiré, rouvrez-le depuis la conversation":(e&&e.status===undefined&&e instanceof TypeError)?"CRM injoignable":((e&&e.message)||"erreur"))+")"}; }
-  if(d&&d.doublon) return {ok:true,txt:"résumés déjà envoyés il y a moins d'une minute"};
+  // Un nouveau clic dans la minute répond « doublon » : si le premier envoi avait été refusé, redire POURQUOI (18/12/2026,
+  // panne « tarif 2027 absent du dépôt » : la page disait « déjà envoyés » alors que rien n'était parti).
+  const lot=JSON.stringify(bons);
+  if(d&&d.doublon){ const p=window.RESUMES_DERNIER; if(p&&p.lot===lot&&!p.ok&&Date.now()-p.le<120000) return {ok:false,txt:p.txt+" (nouvel essai refusé : même envoi il y a moins d'une minute)"};
+    return {ok:true,txt:"résumés déjà envoyés il y a moins d'une minute"}; }
   const n=(d&&typeof d.envoyes==="number")?d.envoyes:bons.length;
   let txt=n+" résumé"+(n>1?"s":"")+" envoyé"+(n>1?"s":"");
   const refus=(d&&Array.isArray(d.refus))?d.refus:[];
   if(refus.length) txt+=" · refusé"+(refus.length>1?"s":"")+" : "+refus.map(r=>{const c=String(r.cle||"");const l=LASTROWS.find(x=>(x.key+"|"+x.fi)===c);return (l?(l.gamme+" "+l.formule):c)+" ("+(r.raison||"?")+")";}).join(" ; ");
   if(sansPrix) txt+=" · "+sansPrix+" sans tarif, non envoyé"+(sansPrix>1?"s":"");
-  return {ok:!refus.length&&!sansPrix&&n>0,txt};
+  const ok=!refus.length&&!sansPrix&&n>0;
+  window.RESUMES_DERNIER={lot,ok,txt,le:Date.now()};
+  return {ok,txt};
 }
 // Copie d'un courrier envoyé, déposée dans la conversation du CRM (demande du CRM, 26/09/2026) :
 // tout envoi réussi depuis une page ouverte par le CRM, quel que soit le destinataire. Renvoie la
