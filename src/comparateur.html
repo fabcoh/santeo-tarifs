@@ -2830,10 +2830,10 @@ function renderTG(cols,title,sub,note,single){
       } else if(a==="crm"){
         btn.textContent="⏳ Dépôt…";
         const b64=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(",")[1]);fr.onerror=rej;fr.readAsDataURL(blob);});
-        const dep={kind:"image",filename:fname,mime:"image/png",data:b64,caption:"Tableau de garantie — "+nm};
+        const dep={kind:"image",filename:fname,mime:"image/png",data:b64,caption:"Tableau de garantie — "+nm,assuresCalcul:Math.min(20,foyerEcart().calcul)};
         const cR=ov.querySelector('#tgresume'); if(cR&&cR.checked) dep.resumes=resumesCRM(cols);
         const dR=await crmDepot(dep);
-        const resMsg=depotMsg(dR,!!dep.resumes);
+        const resMsg=depotMsg(dR,!!dep.resumes)+avertMsg(dR);
         if(sansMail&&dR&&dR.envoye===false){
           stat("❌ "+((typeof dR.raison==="string"&&dR.raison.trim())?dR.raison.trim().slice(0,300):"offre refusée par le CRM"));
           btn.disabled=false; btn.innerHTML=old; return;
@@ -3415,6 +3415,8 @@ function foyerEcart(){
   const ko=annonces>calcul;
   return {ko,annonces,calcul,raison:ko?"nombre d'assurés : "+annonces+" annoncés, "+calcul+" dans le calcul":""};
 }
+// Contrôle que le CRM n'a pas pu faire (PR 1068 du CRM) : son avertissement, tel quel.
+function avertMsg(d){ return (d&&typeof d==="object"&&typeof d.avertissement==="string"&&d.avertissement.trim())?" · ⚠ "+d.avertissement.trim().slice(0,200):""; }
 function foyerMsg(f){ return "❌ Offre non envoyée ("+f.raison+") : complétez les assurés du haut de page (conjoint, enfants) puis recalculez."; }
 // Ce que le CRM a fait du dépôt d'image : depuis le 26/11/2026 (décision de Fabrice, côté CRM) l'image est rangée
 // dans la conversation mais ne part plus sur WhatsApp ; seuls les résumés partent (11/12/2026 : dire la vérité).
@@ -3449,7 +3451,7 @@ async function deposerResumes(res){
   const sansPrix=(res||[]).length-bons.length;
   if(!bons.length) return {ok:false,txt:"aucun résumé à envoyer (tarif manquant)"};
   let d;
-  try{ d=await crmDepot({kind:"resumes",resumes:bons}); }
+  try{ d=await crmDepot({kind:"resumes",resumes:bons,assuresCalcul:Math.min(20,foyerEcart().calcul)}); }
   catch(e){ return {ok:false,txt:"résumés non déposés dans le CRM ("+((e&&(e.status===401||e.status===403))?"lien du CRM expiré, rouvrez-le depuis la conversation":(e&&e.status===undefined&&e instanceof TypeError)?"CRM injoignable":((e&&e.message)||"erreur"))+")"}; }
   // Un nouveau clic dans la minute répond « doublon » : si le premier envoi avait été refusé, redire POURQUOI (18/12/2026,
   // panne « tarif 2027 absent du dépôt » : la page disait « déjà envoyés » alors que rien n'était parti).
@@ -3457,7 +3459,7 @@ async function deposerResumes(res){
   if(d&&d.doublon){ const p=window.RESUMES_DERNIER; if(p&&p.lot===lot&&!p.ok&&Date.now()-p.le<120000) return {ok:false,txt:p.txt+" (nouvel essai refusé : même envoi il y a moins d'une minute)"};
     return {ok:true,txt:"résumés déjà envoyés il y a moins d'une minute"}; }
   const n=(d&&typeof d.envoyes==="number")?d.envoyes:bons.length;
-  let txt=n+" résumé"+(n>1?"s":"")+" envoyé"+(n>1?"s":"");
+  let txt=n+" résumé"+(n>1?"s":"")+" envoyé"+(n>1?"s":"")+avertMsg(d);
   // Refus global du CRM (garde du foyer, 19/12/2026) : envoyes 0 et raison, avec ou sans refus[] détaillé.
   if(n===0&&d&&typeof d.raison==="string"&&d.raison.trim()){
     const t0="aucun résumé envoyé : "+d.raison.trim().slice(0,300);
