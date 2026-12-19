@@ -2766,6 +2766,16 @@ function renderTG(cols,title,sub,note,single){
     // Ouvert depuis le CRM, le bouton WhatsApp dépose l'image (et les résumés) dans la conversation, comme « Envoyer dans
     // le CRM » mais sans le mail : c'est le CRM qui envoie sur WhatsApp (Fabrice, 17/11/2026).
     const sansMail=a==="wa"&&!!window.CRMLINK&&!window.AUTO; if(sansMail) a="crm";
+    // Garde du foyer (19/12/2026) : rien ne part au client ni dans la conversation tant que le calcul compte moins
+    // d'assurés que la fiche n'en annonce. Le motif est le même que celui du CRM.
+    if(a==="res"||a==="crm"||a==="mel"||a==="mel2"){
+      const fe=foyerEcart();
+      if(fe.ko){
+        stat(foyerMsg(fe));
+        if(window.AUTO) window.AUTO.fin({etat:"erreur",depot:false,mail:"non",message:"Offre non envoyée ("+fe.raison+")"});
+        return;
+      }
+    }
     if(a==="res"){
       btn.disabled=true; btn.textContent="⏳ Envoi en cours…"; stat("Le CRM envoie les résumés un par un (jusqu'à 20 s)…");
       const rr=await deposerResumes(resumesCRM(cols));
@@ -2824,6 +2834,10 @@ function renderTG(cols,title,sub,note,single){
         const cR=ov.querySelector('#tgresume'); if(cR&&cR.checked) dep.resumes=resumesCRM(cols);
         const dR=await crmDepot(dep);
         const resMsg=depotMsg(dR,!!dep.resumes);
+        if(sansMail&&dR&&dR.envoye===false){
+          stat("❌ "+((typeof dR.raison==="string"&&dR.raison.trim())?dR.raison.trim().slice(0,300):"offre refusée par le CRM"));
+          btn.disabled=false; btn.innerHTML=old; return;
+        }
         if(sansMail){
           stat("✅ Image déposée"+resMsg+" — retour à la conversation…");
           setTimeout(()=>{fermerTableaux();bandeauOk("✅ Image déposée"+resMsg);crmBack();},(dR&&dR.imageEnvoyee===false)?5000:1200);
@@ -2832,6 +2846,12 @@ function renderTG(cols,title,sub,note,single){
         // Le même clic envoie le courrier au prospect (Fabrice, 26/09/2026) et en dépose la copie
         // dans la conversation, pour la garder ou la renvoyer depuis le CRM. Sans adresse, l'image
         // part seule : jamais de blocage.
+        // Offre refusée par le CRM (envoye:false, garde du foyer du 19/12/2026) : le mail ne part pas, la raison s'affiche.
+        if(dR&&dR.envoye===false){
+          const why=(typeof dR.raison==="string"&&dR.raison.trim())?dR.raison.trim().slice(0,300):"offre refusée par le CRM";
+          if(window.AUTO){ window.AUTO.fin({etat:"erreur",depot:true,mail:"non",message:why}); btn.disabled=false; btn.innerHTML=old; return; }
+          stat("❌ "+why+" — mail non envoyé."); btn.disabled=false; btn.innerHTML=old; return;
+        }
         let mailMsg="", attente=(dR&&dR.imageEnvoyee===false)?5000:1200, mailEtat="";   // mailEtat : lu par le mode automatique (window.AUTO)
         const dest=String((PR&&PR.email)||"").trim();
         const tgm=mailTableau(cols), cleM=envoiCle(dest,tgm), dejaM=envoiRecent(cleM);
@@ -3385,10 +3405,21 @@ function resumesCRM(cols){
     return {cle,prix};
   });
 }
+// Garde du foyer (Fabrice, 19/12/2026, cas réel : 5 personnes données, offre calculée pour l'adhérent seul) :
+// quand la fiche annonce plus d'assurés que le calcul n'en compte (haut de page : adhérent, conjoint, enfants),
+// l'offre ne part pas — ni le mail d'offres, ni le dépôt (le CRM fait le même contrôle et renvoie sa raison).
+function foyerEcart(){
+  const PR=typeof PRO!=="undefined"?PRO:{}, v=id=>{const e=document.getElementById(id);return e?String(e.value||"").trim():"";};
+  const calcul=1+(v("cnj")?1:0)+(+v("kids")||0);
+  const annonces=Math.max(calcul,+PR.foyer||0);
+  const ko=annonces>calcul;
+  return {ko,annonces,calcul,raison:ko?"nombre d'assurés : "+annonces+" annoncés, "+calcul+" dans le calcul":""};
+}
+function foyerMsg(f){ return "❌ Offre non envoyée ("+f.raison+") : complétez les assurés du haut de page (conjoint, enfants) puis recalculez."; }
 // Ce que le CRM a fait du dépôt d'image : depuis le 26/11/2026 (décision de Fabrice, côté CRM) l'image est rangée
 // dans la conversation mais ne part plus sur WhatsApp ; seuls les résumés partent (11/12/2026 : dire la vérité).
 function depotMsg(d,avecRes){
-  if(!d||typeof d!=="object"||d.imageEnvoyee!==false) return avecRes?" avec les résumés":"";
+  if(!d||typeof d!=="object"||(d.imageEnvoyee!==false&&d.envoye!==false)) return avecRes?" avec les résumés":"";
   const n=(typeof d.envoyes==="number")?d.envoyes:null;
   // Depuis le 11/12/2026 (PR #944 du CRM) l'image repart ; imageEnvoyee:false = envoi impossible, l'image attend dans la
   // zone d'envoi de la conversation (raison du CRM affichée si elle est donnée).
@@ -3405,7 +3436,8 @@ async function crmDepot(payload){
   catch(e){ try{ e.ko=Math.round(body.length/1024); window.CRMDIAG={depot:"échec réseau",ko:e.ko,kind:payload&&payload.kind,quand:new Date().toISOString()}; console.warn("Dépôt CRM :",window.CRMDIAG);}catch(_){} throw e; }
   if(!resp.ok){
     // La raison du refus, pour l'afficher : 401/403 = jeton du lien expiré (il vaut 2 h), 413 = trop lourd.
-    let t=""; try{t=(await resp.text()).replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim().slice(0,140);}catch(_){}
+    let t=""; try{const brut=await resp.text(); let j=null; try{j=JSON.parse(brut);}catch(_){}
+      t=(j&&typeof j.raison==="string"&&j.raison.trim())?j.raison.trim().slice(0,300):brut.replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim().slice(0,140);}catch(_){}
     const e=new Error("HTTP "+resp.status+(t?" · "+t:"")); e.status=resp.status; throw e;
   }
   try{ const d=await resp.json(); return d||true; }catch(_){ return true; }
@@ -3426,6 +3458,11 @@ async function deposerResumes(res){
     return {ok:true,txt:"résumés déjà envoyés il y a moins d'une minute"}; }
   const n=(d&&typeof d.envoyes==="number")?d.envoyes:bons.length;
   let txt=n+" résumé"+(n>1?"s":"")+" envoyé"+(n>1?"s":"");
+  // Refus global du CRM (garde du foyer, 19/12/2026) : envoyes 0 et raison, avec ou sans refus[] détaillé.
+  if(n===0&&d&&typeof d.raison==="string"&&d.raison.trim()){
+    const t0="aucun résumé envoyé : "+d.raison.trim().slice(0,300);
+    window.RESUMES_DERNIER={lot,ok:false,txt:t0,le:Date.now()}; return {ok:false,txt:t0};
+  }
   const refus=(d&&Array.isArray(d.refus))?d.refus:[];
   if(refus.length) txt+=" · refusé"+(refus.length>1?"s":"")+" : "+refus.map(r=>{const c=String(r.cle||"");const l=LASTROWS.find(x=>(x.key+"|"+x.fi)===c);return (l?(l.gamme+" "+l.formule):c)+" ("+(r.raison||"?")+")";}).join(" ; ");
   if(sansPrix) txt+=" · "+sansPrix+" sans tarif, non envoyé"+(sansPrix>1?"s":"");
@@ -3992,7 +4029,9 @@ function corpsMail({tg,PR,tetes,dest,exp,b64,prov,objet,copie,pdfs}){
                  enfants:(PR&&Array.isArray(PR.enfants))?PR.enfants.map(e=>e.ddn||"").filter(Boolean):[],
                  // Le nombre de mineurs du haut de page : c'est lui qui a fait le tarif, même
                  // quand leurs dates de naissance ne sont pas connues.
-                 kids:+document.getElementById("kids").value||0},
+                 kids:+document.getElementById("kids").value||0,
+                 // Garde du foyer (19/12/2026) : assurés annoncés et assurés du calcul, relus par interet.php.
+                 foyer:foyerEcart().annonces,calcul:foyerEcart().calcul},
           // Adresse exacte de la conversation d'où vient la fiche : le conseiller
           // qui reçoit « Cette offre m'intéresse » y retourne d'un clic.
           conversation:(window.CRMLINK&&window.CRMLINK.back)||"",
@@ -5094,7 +5133,7 @@ function applyFicheJSON(d,nouvelle){
   // Fiche choisie dans la recherche = nouveau prospect : rien du précédent ne reste (code postal, conjoint,
   // enfants, coordonnées). Avant, un champ absent de la nouvelle fiche gardait la valeur de l'ancienne.
   if(nouvelle){
-    for(const k of ["civ","nom","prenom","ddn","cp5","cp","adresse","ville","email","tel","conjoint","enfants","secu","org","situation"]) delete PRO[k];
+    for(const k of ["civ","nom","prenom","ddn","cp5","cp","adresse","ville","email","tel","conjoint","enfants","secu","org","situation","foyer"]) delete PRO[k];
     const el=id=>document.getElementById(id);
     el("cp").value=""; el("cnj").value=""; el("kids").value="0";
     const rs=el("regime"); const dft=[...rs.options].find(o=>o.defaultSelected)||rs.options[0]; if(dft)rs.value=dft.value;
@@ -5115,6 +5154,7 @@ function applyFicheJSON(d,nouvelle){
   // Conjoint et enfants : fournis tels quels, ou déduits de la liste brute « assures » par l'âge
   let cj=(d.conjoint&&(d.conjoint.nom||d.conjoint.naissance))?d.conjoint:null;
   let enf=Array.isArray(d.enfants)?d.enfants.slice():[];
+  let nbEnf=enf.length;   // tous les enfants annoncés par la fiche, même au-delà des 4 du haut de page
   if((!cj||!enf.length)&&Array.isArray(d.assures)&&d.assures.length){
     const an=v=>{const m=String(v||"").match(/^(\d{4})/);return m?+m[1]:null;};
     const norm=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z]/g,"");
@@ -5127,10 +5167,13 @@ function applyFicheJSON(d,nouvelle){
       const role=norm(a.role||a.type||a.lien||a.qualite);
       const age=(new Date().getFullYear())-y;
       // Un mineur est toujours un enfant, jamais un conjoint ; un seul conjoint possible
-      if(age<18||/ENFANT|FILS|FILLE/.test(role)){ if(enf.length<4)enf.push(a); }
+      if(age<18||/ENFANT|FILS|FILLE/.test(role)){ if(!Array.isArray(d.enfants)||!d.enfants.length)nbEnf++; if(enf.length<4)enf.push(a); }
       else if(!cj&&!/ENFANT/.test(role)){ cj=a; }
     }
   }
+  // Foyer annoncé par la fiche (garde du 19/12/2026, Fabrice : une offre qui compte moins d'assurés que le foyer
+  // annoncé ne part pas). Le CRM peut l'envoyer lui-même (dates données dans la conversation) : le plus grand gagne.
+  { const fa=1+(cj?1:0)+nbEnf, fc=+(d.nbAssures??d.foyer??0)||0; PRO.foyer=Math.min(12,Math.max(fa,fc)); }
   if(cj){
     PRO.conjoint={nom:cj.nom||"",prenom:cj.prenom||"",ddn:ISO2FR(cj.naissance)};
     const a=String(cj.naissance||"").slice(0,4); if(/^\d{4}$/.test(a))P.set("cnj",a);
